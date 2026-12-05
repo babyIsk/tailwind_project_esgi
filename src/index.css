@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/* Mode sombre piloté par la classe .dark sur <html> (bouton toggle + localStorage) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* ------------------------------------------------------------------
+   * Palette BRAND (prune), couleur d'action du site
+   * Contrastes vérifiés WCAG 2.2
+   *
+   * - brand-700 (clair) / brand-300 (sombre) : boutons principaux, liens,
+   *   onglet actif. Texte blanc sur brand-700, texte brand-950 sur brand-300.
+   * - brand-800 / brand-200 : survol (hover:).
+   * - brand-900 / brand-400 : clic (active:).
+   * - brand-100 + texte brand-800 (clair) / brand-900 + texte brand-100 (sombre) :
+   *   badge « Nouveau », option sélectionnée, fond du hero.
+   * - brand-500 (clair) / brand-300 (sombre) : anneau de focus
+   *   (focus-visible:outline-*).
+   * ------------------------------------------------------------------ */
+  --color-brand-50: #fbf6fa;
+  --color-brand-100: #f5e9f2;
+  --color-brand-200: #ead2e4;
+  --color-brand-300: #d9aecd;
+  --color-brand-400: #c283b0;
+  --color-brand-500: #a85e94;
+  --color-brand-600: #8c4679;
+  --color-brand-700: #723862;
+  --color-brand-800: #5c2e50;
+  --color-brand-900: #4a2742;
+  --color-brand-950: #2c1226;
+
+  /* ------------------------------------------------------------------
+   * Palette GOLD (champagne), usage décoratif
+   *
+   * - gold-600 (clair) / gold-400 (sombre) : étoiles de notation UNIQUEMENT,
+   *   jamais pour du texte ni pour un bouton.
+   * - gold-200 + texte gold-800 (clair) / gold-900 + texte gold-300 (sombre) :
+   *   badge « Exclusivité ».
+   * ------------------------------------------------------------------ */
+  --color-gold-200: #f1e4c4;
+  --color-gold-300: #e6cf9e;
+  --color-gold-400: #d4b26a;
+  --color-gold-500: #b8924a;
+  --color-gold-600: #9a7a3a;
+  --color-gold-700: #7a5f2c;
+  --color-gold-800: #54421d;
+  --color-gold-900: #3d3015;
+
+  /* ------------------------------------------------------------------
+   * Palettes natives de Tailwind (non redéclarées, utilisées telles quelles)
+   *
+   * Neutres (stone) :
+   * - stone-50 / stone-950 : fond de page (clair / sombre)
+   * - white / stone-900    : surfaces (cartes, modales)
+   * - stone-900 / stone-100 : texte principal
+   * - stone-700 / stone-300 : texte secondaire
+   * - stone-600 / stone-400 : texte discret
+   * - stone-500            : bordure des champs
+   *
+   * Retours (red, emerald) :
+   * - red-800 / red-300         : erreurs et prix soldés
+   * - emerald-800 / emerald-400 : succès
+   * ------------------------------------------------------------------ */
+
+  /* Polices */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    @apply bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100;
+  }
+}
