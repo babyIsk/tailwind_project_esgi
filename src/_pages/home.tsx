@@ -90,7 +90,7 @@ const products: Product[] = [
     reviews: 96,
     price: 68,
     badge: { label: "Exclusivité", variant: "gold" },
-    // image à ajouter
+    image: shalimarPerfume,
   },
 ];
 
@@ -126,7 +126,7 @@ export default function Home() {
       {/* Hero */}
       <section aria-label="Mise en avant" className="py-20">
         <div
-          className={`${container} grid grid-cols-[1.05fr_0.95fr] items-center gap-16`}
+          className={`${container} grid grid-cols-2 items-center gap-16`}
         >
           <div className="flex max-w-140 flex-col">
             <p className="text-xs font-semibold tracking-[0.2em] text-brand-700 uppercase">
