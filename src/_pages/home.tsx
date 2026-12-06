@@ -100,6 +100,8 @@ const products: Product[] = [
 // les filtres de la section "nouveautés", à afficher avec filters.map
 const filters = ["Tous", "Femme", "Homme", "Unisexe"];
 
+
+// les icones de la bannière du bas de la page. A afficher avec perks.map
 const perks = [
   {
     title: "Livraison offerte",
@@ -127,11 +129,12 @@ const container = "mx-auto max-w-7xl px-8";
 export default function Home() {
   return (
     <div className="bg-stone-50 text-stone-900">
-      {/* Hero */}
+
+
       <section aria-label="Mise en avant" className="py-20">
         <div className={`${container} grid grid-cols-2 items-center gap-16`}>
           <div className="flex max-w-140 flex-col">
-            <p className="text-xs font-semibold tracking-[0.2em] text-brand-700 uppercase">
+            <p className="text-xs font-semibold tracking-widest text-brand-700 uppercase">
               Collection hiver 2026
             </p>
             <h1 className="mt-4 font-display text-6xl font-medium tracking-tight">
@@ -172,7 +175,7 @@ export default function Home() {
                 />
               </span>
               <div className="flex flex-col">
-                <span className="text-[11px] font-semibold tracking-[0.2em] text-brand-700 uppercase">
+                <span className="text-[11px] font-semibold tracking-widest text-brand-700 uppercase">
                   Best-seller
                 </span>
                 <span className="font-medium">Ambre Nocturne</span>
@@ -264,12 +267,12 @@ export default function Home() {
               aria-hidden="true"
               className="flex items-end justify-center gap-4"
             >
-              {[tresorPerfume, shalimarPerfume, manPerfume].map((src, i) => (
+              {[tresorPerfume, shalimarPerfume, manPerfume].map((imageLink, index) => (
                 <img
-                  key={src}
-                  src={src}
+                  key={imageLink}
+                  src={imageLink}
                   alt=""
-                  className={`w-28 rounded-2xl object-cover shadow-lg ${i === 1 ? "h-56" : "h-44"}`}
+                  className={`w-28 rounded-2xl shadow-lg ${index === 1 ? "h-56" : "h-44" /*pour mettre l'image du milieu plus grande que les autres*/ }`}
                 />
               ))}
             </div>
@@ -277,13 +280,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Engagements */}
-      <section aria-label="Nos engagements" className="pb-20">
+      {/* Bannière avec 4 icones */}
+      <section className="pb-20">
         <div className={container}>
+          
           <ul className="grid grid-cols-4 gap-6 rounded-2xl border border-stone-200 bg-white p-8">
             {perks.map(({ title, text, icon }) => (
               <li key={title} className="flex items-center gap-4">
-                <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-800">
+                <span className="inline-flex size-12 items-center justify-center rounded-full bg-brand-100 text-brand-800">
                   {icon}
                 </span>
                 <span className="flex flex-col">
@@ -293,21 +297,19 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          
         </div>
       </section>
 
       {/* Newsletter */}
-      <section aria-labelledby="newsletter" className="pb-20">
+      <section className="pb-20">
         <div className={container}>
           <div className="grid grid-cols-2 items-center gap-12 rounded-3xl bg-brand-100 p-16">
             <div className="flex max-w-110 flex-col gap-3">
-              <p className="text-xs font-semibold tracking-[0.2em] text-brand-700 uppercase">
+              <p className="text-xs font-semibold tracking-widest text-brand-700 uppercase">
                 La lettre Sillage
               </p>
-              <h2
-                id="newsletter"
-                className="font-display text-4xl font-medium tracking-[-0.01em]"
-              >
+              <h2 className="font-display text-4xl tracking-tight font-medium">
                 −10 % sur votre première commande
               </h2>
               <p className="text-stone-700">
