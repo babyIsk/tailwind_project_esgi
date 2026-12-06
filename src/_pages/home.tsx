@@ -3,7 +3,7 @@ import FamilyCard from "../_components/familyCard";
 import NewsletterForm from "../_components/newsletterForm";
 import ProductCard, { type Product } from "../_components/productCard";
 import Rating from "../_components/rating";
-import SectionHeading from "../_components/sectionHeading";
+import SectionTitle from "../_components/sectionTitle";
 import {
   ArrowRightIcon,
   GiftIcon,
@@ -18,6 +18,7 @@ import tresorPerfume from "../_assets/products/tresor-perfume.jpg";
 
 /* ---------- Les famille olfactives ---------- */
 /* elles sont un peu spécial elles n'utilisent pas les couleurs du theme donc autant les mettrent ici */
+/* on les déclare pour les lister avec families.map (+ simple si on veut plus tard en rajouter/supprimer/modifier) */
 
 const families = [
   {
@@ -178,32 +179,30 @@ export default function Home() {
             </a>
           </div>
 
-
-
         </div>
       </section>
 
+
+
       {/* Familles olfactives */}
-      <section aria-labelledby="familles" className="pt-10 pb-20">
+      <section className="pt-10 pb-20">
         <div className={container}>
           <div className="mb-10 flex items-end justify-between gap-4">
-            <SectionHeading
-              id="familles"
+            <SectionTitle
               eyebrow="Familles olfactives"
               title="Explorer par envie"
             />
-            <a
-              href="#"
-              className="text-sm whitespace-nowrap text-brand-700 underline decoration-1 underline-offset-4 transition-colors hover:text-brand-800 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 active:text-brand-900"
-            >
+            <a href="#" className="text-sm whitespace-nowrap text-brand-700 underline decoration-1 underline-offset-4 transition-colors hover:text-brand-800 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 active:text-brand-900">
               Tout voir
             </a>
           </div>
+
           <div className="grid grid-cols-5 gap-6">
             {families.map((family) => (
-              <FamilyCard key={family.name} {...family} />
+              <FamilyCard key={family.name} name={family.name} notes={family.notes} gradient={family.gradient} />
             ))}
           </div>
+          
         </div>
       </section>
 
@@ -214,16 +213,11 @@ export default function Home() {
       >
         <div className={container}>
           <div className="mb-8 flex items-end justify-between gap-5">
-            <SectionHeading
-              id="nouveautes"
+            <SectionTitle
               eyebrow="La sélection du moment"
               title="Nouveautés & best-sellers"
             />
-            <div
-              role="group"
-              aria-label="Filtrer par genre"
-              className="flex flex-wrap gap-2"
-            >
+            <div role="group" className="flex flex-wrap gap-2">
               {filters.map((label, index) => (
                 <button
                   key={label}

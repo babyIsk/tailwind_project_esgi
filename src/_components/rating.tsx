@@ -16,9 +16,11 @@ export default function Rating({ value, reviews }: RatingProps) {
         <StarIcon />
         <StarIcon />
       </span>
-      <span className="sr-only">Note {value} sur 5,</span>
       <span aria-hidden="true">{value}</span>
       <span className="text-stone-600">({reviews} avis)</span>
     </div>
   );
 }
+
+// on affiche value qui est la note
+// et reviews qui est le nombre d'avis
