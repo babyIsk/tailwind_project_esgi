@@ -10,7 +10,7 @@ export default function SectionTitle({
         {eyebrow}
       </p>
       <h2
-        className="font-display text-4xl font-medium tracking-[-0.01em]"
+        className="font-display text-3xl font-medium lg:text-4xl tracking-[-0.01em]"
       >
         {title}
       </h2>

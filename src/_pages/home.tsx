@@ -189,9 +189,9 @@ export default function Home() {
 
 
       {/* Familles olfactives */}
-      <section className="pt-10 pb-20">
+      <section className="pt-6 pb-12 md:pt-8 md:pb-16 lg:pt-10 lg:pb-20">
         <div className={container}>
-          <div className="mb-10 flex items-end justify-between gap-4">
+          <div className="mb-6 flex items-end justify-between gap-4 md:mb-10">
             <SectionTitle
               eyebrow="Familles olfactives"
               title="Explorer par envie"
@@ -201,7 +201,8 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="grid grid-cols-5 gap-6">
+          {/* Mobile : liste qui défile horizontalement. Tablette et desktop : grille */}
+          <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible lg:grid-cols-5 lg:gap-6">
             {families.map((family) => (
               <FamilyCard key={family.name} name={family.name} notes={family.notes} gradient={family.gradient} />
             ))}
