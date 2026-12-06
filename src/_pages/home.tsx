@@ -49,12 +49,13 @@ const families = [
 
 
 // liste des produits à afficher dans les nouveautés. A affciher avec un products.map
+// \u00A0 = espace insécable pour que ça reste sur une seule et meme ligne car sur téléphone les deux se séparaient
 const products: Product[] = [
   {
     id: 1,
     brand: "Maison Orée",
     name: "Ambre Nocturne",
-    format: "Eau de parfum · 50 ml",
+    format: "Eau de parfum · 50\u00A0ml",
     rating: "4,8",
     reviews: 312,
     price: 155.99,
@@ -65,7 +66,7 @@ const products: Product[] = [
     id: 2,
     brand: "Atelier Lumen",
     name: "Rose Poudrée",
-    format: "Eau de parfum · 50 ml",
+    format: "Eau de parfum · 50\u00A0ml",
     rating: "4,6",
     reviews: 128,
     price: 88,
@@ -76,7 +77,7 @@ const products: Product[] = [
     id: 3,
     brand: "Verdane",
     name: "Vétiver Sauvage",
-    format: "Eau de toilette · 100 ml",
+    format: "Eau de toilette · 100\u00A0ml",
     rating: "4,5",
     reviews: 204,
     price: 77,
@@ -87,7 +88,7 @@ const products: Product[] = [
     id: 4,
     brand: "Ondine & Co",
     name: "Néroli Solaire",
-    format: "Eau de toilette · 75 ml",
+    format: "Eau de toilette · 75\u00A0ml",
     rating: "4,7",
     reviews: 96,
     price: 68.99,
