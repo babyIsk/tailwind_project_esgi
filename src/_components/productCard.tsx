@@ -12,7 +12,7 @@ export type Product = {
   reviews: number;
   price: number;
   badge: { label: string; variant: BadgeVariant };
-  image?: string;
+  image: string;
 };
 
 const euro = (value: number) => `${value} €`;
@@ -21,29 +21,19 @@ const euro = (value: number) => `${value} €`;
 export default function ProductCard({ product }: { product: Product }) {
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white transition duration-300 ease-out focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-brand-500 hover:-translate-y-1 hover:shadow-lg">
-      <div className="relative flex aspect-4/5 items-center justify-center overflow-hidden bg-stone-100">
+      <div className="relative aspect-4/5 overflow-hidden">
         <div className="absolute top-3 left-3 z-20">
           <Badge text={product.badge.label} variant={product.badge.variant} />
         </div>
-        <button
-          type="button"
-          aria-label={`Ajouter ${product.name} à mes envies`}
-          className="absolute top-2 right-2 z-20 inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-stone-900 transition hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 active:scale-90"
-        >
+        {/* Cœur décoratif : il ne fait rien au clic */}
+        <span className="absolute top-2 right-2 z-20 inline-flex size-11 items-center justify-center text-stone-900">
           <HeartIcon />
-        </button>
-        {product.image ? (
-          <img
-            src={product.image}
-            alt={`Flacon ${product.name}, ${product.brand}`}
-            className="size-full object-cover transition duration-500 ease-out group-hover:scale-106 group-hover:-rotate-2"
-          />
-        ) : (
-          /* Emplacement d'image à remplir */
-          <div className="m-6 flex flex-1 items-center justify-center self-stretch rounded-xl border-2 border-dashed border-stone-300 text-sm text-stone-600">
-            Image à venir
-          </div>
-        )}
+        </span>
+        <img
+          src={product.image}
+          alt={`Flacon ${product.name}, ${product.brand}`}
+          className="size-full object-cover transition duration-500 group-hover:scale-105"
+        />
       </div>
 
       <div className="flex flex-1 flex-col gap-1.5 p-5">
