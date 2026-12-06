@@ -11,7 +11,7 @@ const variants: Record<Variant, string> = {
     "bg-brand-700 text-white hover:bg-brand-800 hover:shadow-lg active:bg-brand-900 active:shadow-none",
   secondary:
     "border-stone-900 bg-transparent text-stone-900 hover:border-stone-900 hover:bg-stone-900 hover:text-white active:border-stone-700 active:bg-stone-700",
-  inverse: "bg-white text-brand-700 hover:bg-brand-50 active:bg-brand-100",
+  inverse: "bg-white text-brand-700 hover:bg-stone-100 active:bg-stone-200",
 };
 
 const sizes: Record<Size, string> = {

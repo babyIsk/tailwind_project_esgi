@@ -243,7 +243,7 @@ export default function Home() {
                   type="button"
                   aria-pressed={filter === value}
                   onClick={() => setFilter(value)}
-                  className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-stone-500 bg-white px-4.5 py-2 text-sm font-medium text-stone-700 transition hover:border-stone-900 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 active:scale-97 aria-pressed:border-stone-900 aria-pressed:bg-stone-900 aria-pressed:text-white"
+                  className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-stone-500 bg-white px-4.5 py-2 text-sm font-medium text-stone-700 transition hover:border-stone-900 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 active:scale-97 aria-pressed:border-brand-700 aria-pressed:bg-brand-100 aria-pressed:text-brand-800"
                 >
                   {label}
                 </button>

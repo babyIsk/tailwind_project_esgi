@@ -53,7 +53,7 @@ export default function NewsletterForm() {
             onChange={(e) => setEmail(e.target.value)}
             aria-invalid={invalid}
             aria-describedby="nl-msg"
-            className={`min-h-12 flex-1 rounded-lg border bg-white px-4 py-3 transition placeholder:text-stone-500 hover:border-stone-700 focus:border-brand-700 focus:ring-3 focus:ring-brand-200 focus:outline-none ${invalid ? "border-red-800 bg-red-50 focus:ring-red-200" : "border-stone-500"}`}
+            className={`min-h-12 flex-1 rounded-lg border bg-white px-4 py-3 transition placeholder:text-stone-600 hover:border-stone-700 focus:border-brand-700 focus:outline-2 focus:outline-offset-2 focus:outline-brand-500 ${invalid ? "border-red-800 bg-red-50 focus:outline-red-800" : "border-stone-500"}`}
           />
           <Button type="submit" className="min-h-12">
             S’inscrire

@@ -26,7 +26,7 @@ export default function ProductCard({ product }: { product: Product }) {
   const isSale = product.oldPrice !== undefined;
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white transition duration-300 ease-out focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-brand-500 hover:-translate-y-1 hover:border-stone-300 hover:shadow-lg">
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white transition duration-300 ease-out focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-brand-500 hover:-translate-y-1 hover:shadow-lg">
       <div className="relative flex aspect-4/5 items-center justify-center overflow-hidden bg-stone-100">
         <div className="absolute top-3 left-3 z-20">
           <Badge variant={product.badge.variant}>{product.badge.label}</Badge>
@@ -36,7 +36,7 @@ export default function ProductCard({ product }: { product: Product }) {
           aria-pressed={wished}
           aria-label={`Ajouter ${product.name} à mes envies`}
           onClick={() => setWished(!wished)}
-          className={`absolute top-2 right-2 z-20 inline-flex size-11 cursor-pointer items-center justify-center rounded-full transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 active:scale-90 ${wished ? "text-brand-700" : "text-stone-900"}`}
+          className={`absolute top-2 right-2 z-20 inline-flex size-11 cursor-pointer items-center justify-center rounded-full transition hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 active:scale-90 ${wished ? "text-brand-700" : "text-stone-900"}`}
         >
           <HeartIcon filled={wished} />
         </button>
