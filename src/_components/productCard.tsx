@@ -79,7 +79,7 @@ export default function ProductCard({ product }: { product: Product }) {
               </span>
             )}
           </p>
-          <Button variant="secondary" size="sm">
+          <Button href="#" variant="secondary" size="sm">
             Ajouter<span className="sr-only"> {product.name} au panier</span>
           </Button>
         </div>
