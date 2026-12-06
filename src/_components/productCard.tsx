@@ -1,4 +1,3 @@
-import { useState } from "react";
 import Badge, { type BadgeVariant } from "./badge";
 import Button from "./button";
 import Rating from "./rating";
@@ -21,7 +20,6 @@ const euro = (value: number) => `${value} €`;
 
 /** Carte produit : toute la carte est cliquable (lien étiré sur le titre), sauf les boutons. */
 export default function ProductCard({ product }: { product: Product }) {
-  const [wished, setWished] = useState(false);
   const isSale = product.oldPrice !== undefined;
 
   return (
@@ -32,12 +30,10 @@ export default function ProductCard({ product }: { product: Product }) {
         </div>
         <button
           type="button"
-          aria-pressed={wished}
           aria-label={`Ajouter ${product.name} à mes envies`}
-          onClick={() => setWished(!wished)}
-          className={`absolute top-2 right-2 z-20 inline-flex size-11 cursor-pointer items-center justify-center rounded-full transition hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 active:scale-90 ${wished ? "text-brand-700" : "text-stone-900"}`}
+          className="absolute top-2 right-2 z-20 inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-stone-900 transition hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 active:scale-90"
         >
-          <HeartIcon filled={wished} />
+          <HeartIcon />
         </button>
         {product.image ? (
           <img

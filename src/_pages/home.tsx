@@ -48,6 +48,8 @@ const families = [
   },
 ];
 
+
+// liste des produits à afficher dans les nouveautés. A affciher avec un products.map
 const products: Product[] = [
   {
     id: 1,
