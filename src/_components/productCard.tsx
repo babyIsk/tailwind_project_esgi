@@ -26,7 +26,7 @@ export default function ProductCard({ product }: { product: Product }) {
     <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white transition duration-300 ease-out focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-brand-500 hover:-translate-y-1 hover:shadow-lg">
       <div className="relative flex aspect-4/5 items-center justify-center overflow-hidden bg-stone-100">
         <div className="absolute top-3 left-3 z-20">
-          <Badge variant={product.badge.variant}>{product.badge.label}</Badge>
+          <Badge text={product.badge.label} variant={product.badge.variant} />
         </div>
         <button
           type="button"
