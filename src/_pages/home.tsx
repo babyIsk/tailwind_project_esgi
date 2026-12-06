@@ -242,14 +242,14 @@ export default function Home() {
       </section>
 
       {/* Bannièrre quiz olfactif */}
-      <section id="quiz" className="py-20">
+      <section id="quiz" className="py-12 md:py-16 lg:py-20">
         <div className={container}>
-          <div className="grid grid-cols-[1.2fr_0.8fr] items-center gap-8 rounded-3xl bg-brand-700 p-16">
+          <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-brand-700 p-8 md:grid-cols-[1.2fr_0.8fr] md:p-12 lg:p-16">
             <div className="flex flex-col gap-4 text-white">
               <p className="text-sm font-bold tracking-widest uppercase">
                 Quiz olfactif · 2 minutes
               </p>
-              <h2 className="font-display text-5xl font-medium">
+              <h2 className="font-display text-3xl font-medium md:text-4xl lg:text-5xl">
                 Votre parfum idéal en 5 questions.
               </h2>
               <p className="max-w-120 text-lg">
@@ -264,14 +264,14 @@ export default function Home() {
             </div>
             <div
               aria-hidden="true"
-              className="flex items-end justify-center gap-4"
+              className="hidden items-end justify-center gap-4 md:flex"
             >
               {[tresorPerfume, shalimarPerfume, manPerfume].map((imageLink, index) => (
                 <img
                   key={imageLink}
                   src={imageLink}
                   alt=""
-                  className={`w-28 rounded-2xl shadow-lg ${index === 1 ? "h-56" : "h-44" /*pour mettre l'image du milieu plus grande que les autres*/ }`}
+                  className={`w-20 rounded-2xl shadow-lg lg:w-28 ${index === 1 ? "h-40 lg:h-56" : "h-32 lg:h-44" /*pour mettre l'image du milieu plus grande que les autres*/ }`}
                 />
               ))}
             </div>
