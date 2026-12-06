@@ -53,7 +53,7 @@ const products: Product[] = [
     brand: "Maison Orée",
     name: "Ambre Nocturne",
     format: "Eau de parfum · 50 ml",
-    rating: 4.8,
+    rating: "4,8",
     reviews: 312,
     price: 98,
     badge: { label: "Best-seller", variant: "dark" },
@@ -64,7 +64,7 @@ const products: Product[] = [
     brand: "Atelier Lumen",
     name: "Rose Poudrée",
     format: "Eau de parfum · 50 ml",
-    rating: 4.6,
+    rating: "4,6",
     reviews: 128,
     price: 86,
     badge: { label: "Nouveau", variant: "new" },
@@ -75,7 +75,7 @@ const products: Product[] = [
     brand: "Verdane",
     name: "Vétiver Sauvage",
     format: "Eau de toilette · 100 ml",
-    rating: 4.5,
+    rating: "4,5",
     reviews: 204,
     price: 59,
     oldPrice: 74,
@@ -87,7 +87,7 @@ const products: Product[] = [
     brand: "Ondine & Co",
     name: "Néroli Solaire",
     format: "Eau de toilette · 75 ml",
-    rating: 4.7,
+    rating: "4,7",
     reviews: 96,
     price: 68,
     badge: { label: "Exclusivité", variant: "gold" },
@@ -101,18 +101,18 @@ const perks = [
   {
     title: "Livraison offerte",
     text: "Dès 60 € d’achat, en 48 h",
-    Icon: TruckIcon,
+    icon: <TruckIcon />,
   },
   {
     title: "2 échantillons offerts",
     text: "À choisir à chaque commande",
-    Icon: GiftIcon,
+    icon: <GiftIcon />,
   },
-  { title: "Retours gratuits", text: "Sous 30 jours", Icon: ReturnIcon },
+  { title: "Retours gratuits", text: "Sous 30 jours", icon: <ReturnIcon /> },
   {
     title: "Paiement sécurisé",
     text: "Carte, PayPal, Apple Pay",
-    Icon: LockIcon,
+    icon: <LockIcon />,
   },
 ];
 
@@ -173,7 +173,7 @@ export default function Home() {
                   Best-seller
                 </span>
                 <span className="font-medium">Ambre Nocturne</span>
-                <Rating value={4.8} reviews={312} compact />
+                <Rating value="4,8" reviews={312} />
               </div>
             </a>
           </div>
@@ -291,10 +291,10 @@ export default function Home() {
       <section aria-label="Nos engagements" className="pb-20">
         <div className={container}>
           <ul className="grid grid-cols-4 gap-6 rounded-2xl border border-stone-200 bg-white p-8">
-            {perks.map(({ title, text, Icon }) => (
+            {perks.map(({ title, text, icon }) => (
               <li key={title} className="flex items-center gap-4">
                 <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-800">
-                  <Icon />
+                  {icon}
                 </span>
                 <span className="flex flex-col">
                   <span className="font-medium">{title}</span>
