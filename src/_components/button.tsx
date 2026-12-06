@@ -1,0 +1,49 @@
+import type { ReactNode } from "react";
+
+type Variant = "primary" | "secondary" | "inverse";
+type Size = "sm" | "md" | "lg";
+
+const base = // les classes tailwind communes aux boutons
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border font-medium tracking-[0.08em] whitespace-nowrap uppercase transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 active:scale-97";
+
+const variants: Record<Variant, string> = {
+  // les classes tailwind qui different
+  primary:
+    "border-transparent bg-brand-700 text-white hover:bg-brand-800 hover:shadow-lg active:bg-brand-900 active:shadow-none",
+  secondary:
+    "border-stone-900 text-stone-900 hover:border-stone-900 hover:bg-stone-900 hover:text-white active:border-stone-700 active:bg-stone-700",
+  inverse:
+    "border-transparent bg-white text-brand-700 hover:bg-stone-100 active:bg-stone-200",
+};
+
+const sizes: Record<Size, string> = {
+  sm: "min-h-11 px-4 py-2 text-xs",
+  md: "min-h-11 px-6 py-3 text-sm",
+  lg: "min-h-13 px-8 py-3.5 text-base",
+};
+
+type ButtonProps = {
+  children: ReactNode;
+  href: string;
+  variant?: Variant;
+  size?: Size;
+  className?: string;
+};
+
+/** Bouton du site, toujours rendu comme un lien <a>. */
+export default function Button({
+  children,
+  href,
+  variant = "primary",
+  size = "md",
+  className = "",
+}: ButtonProps) {
+  return (
+    <a
+      href={href}
+      className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
+    >
+      {children}
+    </a>
+  );
+}
