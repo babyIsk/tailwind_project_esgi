@@ -16,7 +16,8 @@ import manPerfume from "../_assets/products/man-perfume.jpg";
 import shalimarPerfume from "../_assets/products/shalimar-guerlain-perfume.jpg";
 import tresorPerfume from "../_assets/products/tresor-perfume.jpg";
 
-/* ---------- Données de la page ---------- */
+/* ---------- Les famille olfactives ---------- */
+/* elles sont un peu spécial elles n'utilisent pas les couleurs du theme donc autant les mettrent ici */
 
 const families = [
   {
@@ -115,7 +116,7 @@ const perks = [
   },
 ];
 
-/* Conteneur commun à toutes les sections */
+/* Conteneur commun à plein  d'éléments donc je le définis ici */
 const container = "mx-auto max-w-7xl px-8";
 
 /* ---------- Page ---------- */
@@ -125,9 +126,7 @@ export default function Home() {
     <div className="bg-stone-50 text-stone-900">
       {/* Hero */}
       <section aria-label="Mise en avant" className="py-20">
-        <div
-          className={`${container} grid grid-cols-2 items-center gap-16`}
-        >
+        <div className={`${container} grid grid-cols-2 items-center gap-16`}>
           <div className="flex max-w-140 flex-col">
             <p className="text-xs font-semibold tracking-[0.2em] text-brand-700 uppercase">
               Collection hiver 2026
@@ -150,16 +149,18 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative h-130 overflow-hidden rounded-3xl bg-brand-100">
+
+          <div className="relative h-130 overflow-hidden rounded-3xl">
             <img
               src={heroImage}
-              alt="Flacons de parfum de la collection hiver"
-              className="size-full object-cover"
+              alt="Sillage - Page d'Accueil"
+              className="h-full w-full object-cover"
             />
+
+            {/* Petite carte en position absolute par rapport à l'image */}
             <a
               href="#"
-              className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-stone-200 bg-white py-3 pr-4 pl-3 text-stone-900 shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500"
-            >
+              className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-stone-200 bg-white py-3 pr-4 pl-3 text-stone-900 shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500">
               <span className="size-12 shrink-0 overflow-hidden rounded-full bg-brand-100">
                 <img
                   src={shalimarPerfume}
@@ -167,15 +168,18 @@ export default function Home() {
                   className="size-full object-cover"
                 />
               </span>
-              <span className="flex flex-col">
+              <div className="flex flex-col">
                 <span className="text-[11px] font-semibold tracking-[0.2em] text-brand-700 uppercase">
                   Best-seller
                 </span>
                 <span className="font-medium">Ambre Nocturne</span>
                 <Rating value={4.8} reviews={312} compact />
-              </span>
+              </div>
             </a>
           </div>
+
+
+
         </div>
       </section>
 
