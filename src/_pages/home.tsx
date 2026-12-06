@@ -96,6 +96,7 @@ const products: Product[] = [
   },
 ];
 
+// les filtres de la section "nouveautés", à afficher avec filters.map
 const filters = ["Tous", "Femme", "Homme", "Unisexe"];
 
 const perks = [
@@ -207,29 +208,27 @@ export default function Home() {
       </section>
 
       {/* Nouveautés & best-sellers */}
-      <section
-        aria-labelledby="nouveautes"
-        className="border-y border-stone-200 bg-white py-20"
-      >
+      <section className="border-y border-stone-200 bg-white py-20">
         <div className={container}>
           <div className="mb-8 flex items-end justify-between gap-5">
             <SectionTitle
               eyebrow="La sélection du moment"
               title="Nouveautés & best-sellers"
             />
+
             <div role="group" className="flex flex-wrap gap-2">
               {filters.map((label, index) => (
                 <button
                   key={label}
                   type="button"
-                  aria-pressed={index === 0}
-                  className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-stone-500 bg-white px-4.5 py-2 text-sm font-medium text-stone-700 transition hover:border-stone-900 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 active:scale-97 aria-pressed:border-brand-700 aria-pressed:bg-brand-100 aria-pressed:text-brand-800"
+                  className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-stone-500 bg-white px-4.5 py-2 text-sm font-medium text-stone-700 transition hover:border-stone-900 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 active:scale-97"
                 >
                   {label}
                 </button>
               ))}
             </div>
           </div>
+
           <div className="grid grid-cols-4 gap-6">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />
