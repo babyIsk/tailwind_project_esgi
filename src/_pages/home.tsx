@@ -239,15 +239,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Quiz olfactif */}
-      <section aria-labelledby="quiz" className="py-20">
+      {/* Bannièrre quiz olfactif */}
+      <section id="quiz" className="py-20">
         <div className={container}>
           <div className="grid grid-cols-[1.2fr_0.8fr] items-center gap-8 rounded-3xl bg-brand-700 p-16">
             <div className="flex flex-col gap-4 text-white">
-              <p className="text-xs font-semibold tracking-[0.2em] uppercase">
+              <p className="text-sm font-bold tracking-widest uppercase">
                 Quiz olfactif · 2 minutes
               </p>
-              <h2 id="quiz" className="font-display text-5xl font-medium">
+              <h2 className="font-display text-5xl font-medium">
                 Votre parfum idéal en 5 questions.
               </h2>
               <p className="max-w-120 text-lg">
