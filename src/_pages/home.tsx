@@ -49,12 +49,13 @@ const families = [
 
 
 // liste des produits à afficher dans les nouveautés. A affciher avec un products.map
+// \u00A0 = espace insécable pour que ça reste sur une seule et meme ligne car sur téléphone les deux se séparaient
 const products: Product[] = [
   {
     id: 1,
     brand: "Maison Orée",
     name: "Ambre Nocturne",
-    format: "Eau de parfum · 50 ml",
+    format: "Eau de parfum · 50\u00A0ml",
     rating: "4,8",
     reviews: 312,
     price: 155.99,
@@ -65,7 +66,7 @@ const products: Product[] = [
     id: 2,
     brand: "Atelier Lumen",
     name: "Rose Poudrée",
-    format: "Eau de parfum · 50 ml",
+    format: "Eau de parfum · 50\u00A0ml",
     rating: "4,6",
     reviews: 128,
     price: 88,
@@ -76,7 +77,7 @@ const products: Product[] = [
     id: 3,
     brand: "Verdane",
     name: "Vétiver Sauvage",
-    format: "Eau de toilette · 100 ml",
+    format: "Eau de toilette · 100\u00A0ml",
     rating: "4,5",
     reviews: 204,
     price: 77,
@@ -87,7 +88,7 @@ const products: Product[] = [
     id: 4,
     brand: "Ondine & Co",
     name: "Néroli Solaire",
-    format: "Eau de toilette · 75 ml",
+    format: "Eau de toilette · 75\u00A0ml",
     rating: "4,7",
     reviews: 96,
     price: 68.99,
@@ -121,7 +122,7 @@ const perks = [
 ];
 
 /* Conteneur commun à plein  d'éléments donc je le définis ici */
-const container = "mx-auto max-w-7xl px-8";
+const container = "mx-auto max-w-7xl px-4 md:px-6 lg:px-8";
 
 /* ---------- Page ---------- */
 
@@ -130,13 +131,13 @@ export default function Home() {
     <div className="bg-stone-50 text-stone-900">
 
 
-      <section aria-label="Mise en avant" className="py-20">
-        <div className={`${container} grid grid-cols-2 items-center gap-16`}>
+      <section aria-label="Mise en avant" className="py-8 md:py-16 lg:py-20">
+        <div className={`${container} grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-16`}>
           <div className="flex max-w-140 flex-col">
             <p className="text-xs font-semibold tracking-widest text-brand-700 uppercase">
               Collection hiver 2026
             </p>
-            <h1 className="mt-4 font-display text-6xl font-medium tracking-tight">
+            <h1 className="mt-4 font-display text-4xl font-medium tracking-tight md:text-5xl lg:text-6xl">
               Trouvez la signature qui vous ressemble.
             </h1>
             <p className="mt-6 text-lg text-stone-700">
@@ -144,7 +145,7 @@ export default function Home() {
               échantillons offerts à chaque commande et un quiz olfactif pour
               choisir sans se tromper.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-col gap-3 md:flex-row md:flex-wrap">
               <Button href="#nouveautes" size="lg">
                 Découvrir la collection <ArrowRightIcon />
               </Button>
@@ -155,7 +156,7 @@ export default function Home() {
           </div>
 
 
-          <div className="relative h-130 overflow-hidden rounded-3xl">
+          <div className="relative h-85 overflow-hidden rounded-3xl md:h-110 lg:h-130">
             <img
               src={heroImage}
               alt="Sillage - Page d'Accueil"
@@ -165,7 +166,7 @@ export default function Home() {
             {/* Petite carte en position absolute par rapport à l'image */}
             <a
               href="#"
-              className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-stone-200 bg-white py-3 pr-4 pl-3 text-stone-900 shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500">
+              className="absolute bottom-4 left-4 flex md:bottom-6 md:left-6 items-center gap-3 rounded-2xl border border-stone-200 bg-white py-3 pr-4 pl-3 text-stone-900 shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500">
               <span className="size-12 shrink-0 overflow-hidden rounded-full bg-brand-100">
                 <img
                   src={shalimarPerfume}
@@ -189,9 +190,9 @@ export default function Home() {
 
 
       {/* Familles olfactives */}
-      <section className="pt-10 pb-20">
+      <section className="pt-6 pb-12 md:pt-8 md:pb-16 lg:pt-10 lg:pb-20">
         <div className={container}>
-          <div className="mb-10 flex items-end justify-between gap-4">
+          <div className="mb-6 flex items-end justify-between gap-4 md:mb-10">
             <SectionTitle
               eyebrow="Familles olfactives"
               title="Explorer par envie"
@@ -201,7 +202,8 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="grid grid-cols-5 gap-6">
+          {/* Mobile : liste qui défile horizontalement. Tablette et desktop : grille */}
+          <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible lg:grid-cols-5 lg:gap-6">
             {families.map((family) => (
               <FamilyCard key={family.name} name={family.name} notes={family.notes} gradient={family.gradient} />
             ))}
@@ -211,9 +213,9 @@ export default function Home() {
       </section>
 
       {/* Nouveautés & best-sellers */}
-      <section className="border-y border-stone-200 bg-white py-20">
+      <section className="border-y border-stone-200 bg-white py-12 md:py-16 lg:py-20">
         <div className={container}>
-          <div className="mb-8 flex items-end justify-between gap-5">
+          <div className="mb-8 flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
             <SectionTitle
               eyebrow="La sélection du moment"
               title="Nouveautés & best-sellers"
@@ -221,14 +223,14 @@ export default function Home() {
 
             <div role="group" className="flex flex-wrap gap-2">
               {filters.map((label) => (
-                <Button href="#" variant="secondary" size="sm">
+                <Button key={label} href="#" variant="secondary" size="sm">
                   {label}
                 </Button>
               ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 gap-3 md:gap-6 lg:grid-cols-4">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -242,14 +244,14 @@ export default function Home() {
       </section>
 
       {/* Bannièrre quiz olfactif */}
-      <section id="quiz" className="py-20">
+      <section id="quiz" className="py-12 md:py-16 lg:py-20">
         <div className={container}>
-          <div className="grid grid-cols-[1.2fr_0.8fr] items-center gap-8 rounded-3xl bg-brand-700 p-16">
+          <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-brand-700 p-8 md:grid-cols-[1.2fr_0.8fr] md:p-12 lg:p-16">
             <div className="flex flex-col gap-4 text-white">
               <p className="text-sm font-bold tracking-widest uppercase">
                 Quiz olfactif · 2 minutes
               </p>
-              <h2 className="font-display text-5xl font-medium">
+              <h2 className="font-display text-3xl font-medium md:text-4xl lg:text-5xl">
                 Votre parfum idéal en 5 questions.
               </h2>
               <p className="max-w-120 text-lg">
@@ -264,14 +266,14 @@ export default function Home() {
             </div>
             <div
               aria-hidden="true"
-              className="flex items-end justify-center gap-4"
+              className="hidden items-end justify-center gap-4 md:flex"
             >
               {[tresorPerfume, shalimarPerfume, manPerfume].map((imageLink, index) => (
                 <img
                   key={imageLink}
                   src={imageLink}
                   alt=""
-                  className={`w-28 rounded-2xl shadow-lg ${index === 1 ? "h-56" : "h-44" /*pour mettre l'image du milieu plus grande que les autres*/ }`}
+                  className={`w-20 rounded-2xl shadow-lg lg:w-28 ${index === 1 ? "h-40 lg:h-56" : "h-32 lg:h-44" /*pour mettre l'image du milieu plus grande que les autres*/ }`}
                 />
               ))}
             </div>
@@ -280,10 +282,10 @@ export default function Home() {
       </section>
 
       {/* Bannière avec 4 icones */}
-      <section className="pb-20">
+      <section className="pb-12 md:pb-16 lg:pb-20">
         <div className={container}>
           
-          <ul className="grid grid-cols-4 gap-6 rounded-2xl border border-stone-200 bg-white p-8">
+          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 rounded-2xl border border-stone-200 bg-white p-8">
             {perks.map(({ title, text, icon }) => (
               <li key={title} className="flex items-center gap-4">
                 <span className="inline-flex size-12 items-center justify-center rounded-full bg-brand-100 text-brand-800">
@@ -301,14 +303,14 @@ export default function Home() {
       </section>
 
       {/* Newsletter */}
-      <section className="pb-20">
+      <section className="pb-12 md:pb-16 lg:pb-20">
         <div className={container}>
-          <div className="grid grid-cols-2 items-center gap-12 rounded-3xl bg-brand-100 p-16">
+          <div className="grid grid-cols-1 items-center gap-7 rounded-3xl bg-brand-100 p-8 md:p-12 lg:grid-cols-2 lg:gap-12 lg:p-16">
             <div className="flex max-w-110 flex-col gap-3">
               <p className="text-xs font-semibold tracking-widest text-brand-700 uppercase">
                 La lettre Sillage
               </p>
-              <h2 className="font-display text-4xl tracking-tight font-medium">
+              <h2 className="font-display text-3xl tracking-tight font-medium lg:text-4xl">
                 −10 % sur votre première commande
               </h2>
               <p className="text-stone-700">
@@ -321,7 +323,7 @@ export default function Home() {
               <label className="text-md font-medium">
                 Adresse e-mail
               </label>
-              <div className="flex gap-3">
+              <div className="flex flex-col gap-3 md:flex-row">
                 <input
                   type="email"
                   placeholder="nom@exemple.fr"

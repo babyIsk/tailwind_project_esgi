@@ -8,7 +8,7 @@ type RatingProps = {
 /* 5 étoiles dorées + la note et le nombre d'avis. */
 export default function Rating({ value, reviews }: RatingProps) {
   return (
-    <div className="flex items-center gap-1.5 text-sm">
+    <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm">
       <span className="inline-flex gap-0.5 text-gold-600">
         <StarIcon />
         <StarIcon />
