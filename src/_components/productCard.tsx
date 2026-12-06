@@ -37,11 +37,11 @@ export default function ProductCard({ product }: { product: Product }) {
         />
       </div>
 
-      <div className="flex flex-1 flex-col gap-1.5 p-5">
+      <div className="flex flex-1 flex-col gap-1.5 p-3.5 md:p-5">
         <p className="text-xs font-semibold tracking-[0.14em] text-stone-700 uppercase">
           {product.brand}
         </p>
-        <h3 className="text-lg font-medium">
+        <h3 className="text-base font-medium md:text-lg">
           <a
             href="#"
             className="transition-colors group-hover:text-brand-700 focus-visible:outline-none"
@@ -52,8 +52,8 @@ export default function ProductCard({ product }: { product: Product }) {
         <p className="text-sm text-stone-700">{product.format}</p>
         <Rating value={product.rating} reviews={product.reviews} />
 
-        <div className="relative z-20 mt-auto flex items-center justify-between gap-2 pt-2.5">
-          <p className="text-xl font-semibold">{euro(product.price)}</p>
+        <div className="relative z-20 mt-auto flex flex-wrap items-center justify-between gap-2 pt-2.5">
+          <p className="text-lg font-semibold md:text-xl">{euro(product.price)}</p>
           <Button href="#" variant="secondary" size="sm">
             Ajouter
           </Button>

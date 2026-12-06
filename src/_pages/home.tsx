@@ -212,9 +212,9 @@ export default function Home() {
       </section>
 
       {/* Nouveautés & best-sellers */}
-      <section className="border-y border-stone-200 bg-white py-20">
+      <section className="border-y border-stone-200 bg-white py-12 md:py-16 lg:py-20">
         <div className={container}>
-          <div className="mb-8 flex items-end justify-between gap-5">
+          <div className="mb-8 flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
             <SectionTitle
               eyebrow="La sélection du moment"
               title="Nouveautés & best-sellers"
@@ -222,14 +222,14 @@ export default function Home() {
 
             <div role="group" className="flex flex-wrap gap-2">
               {filters.map((label) => (
-                <Button href="#" variant="secondary" size="sm">
+                <Button key={label} href="#" variant="secondary" size="sm">
                   {label}
                 </Button>
               ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 gap-3 md:gap-6 lg:grid-cols-4">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
