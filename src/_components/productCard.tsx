@@ -33,7 +33,7 @@ export default function ProductCard({ product }: { product: Product }) {
         <img
           src={product.image}
           alt={`Flacon ${product.name}, ${product.brand}`}
-          className="size-full object-cover transition duration-500 group-hover:scale-105"
+          className="size-full object-cover transition duration-500 group-hover:scale-105 group-hover:-rotate-2"
         />
       </div>
 
@@ -44,7 +44,7 @@ export default function ProductCard({ product }: { product: Product }) {
         <h3 className="text-lg font-medium">
           <a
             href="#"
-            className="transition-colors group-hover:text-brand-700 after:absolute after:inset-0 after:z-10 focus-visible:outline-none"
+            className="transition-colors group-hover:text-brand-700 focus-visible:outline-none"
           >
             {product.name}
           </a>

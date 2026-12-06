@@ -4,16 +4,16 @@ type Variant = "primary" | "secondary" | "inverse";
 type Size = "sm" | "md" | "lg";
 
 const base = // les classes tailwind communes aux boutons
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border font-medium tracking-[0.08em] whitespace-nowrap uppercase transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 active:scale-97";
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border font-medium tracking-[0.08em] whitespace-nowrap uppercase transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 active:scale-97";
 
 const variants: Record<Variant, string> = {
   // les classes tailwind qui different
   primary:
-    "border-transparent bg-brand-700 text-white hover:bg-brand-800 hover:shadow-lg active:bg-brand-900 active:shadow-none",
+    "border-transparent bg-brand-700 text-white hover:bg-brand-800 hover:shadow-lg active:bg-brand-900 active:shadow-none focus-visible:outline-brand-500",
   secondary:
-    "border-stone-900 text-stone-900 hover:border-stone-900 hover:bg-stone-900 hover:text-white active:border-stone-700 active:bg-stone-700",
+    "border-stone-900 text-stone-900 hover:border-stone-900 hover:bg-stone-900 hover:text-white active:border-stone-700 active:bg-stone-700 focus-visible:outline-brand-500",
   inverse:
-    "border-transparent bg-white text-brand-700 hover:bg-stone-100 active:bg-stone-200",
+    "border-transparent bg-white text-brand-700 hover:bg-stone-100 active:bg-stone-200 focus-visible:outline-white",
 };
 
 const sizes: Record<Size, string> = {
