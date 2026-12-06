@@ -217,7 +217,7 @@ export default function Home() {
             />
 
             <div role="group" className="flex flex-wrap gap-2">
-              {filters.map((label, index) => (
+              {filters.map((label) => (
                 <button
                   key={label}
                   type="button"
