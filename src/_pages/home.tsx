@@ -121,7 +121,7 @@ const perks = [
 ];
 
 /* Conteneur commun à plein  d'éléments donc je le définis ici */
-const container = "mx-auto max-w-7xl px-8";
+const container = "mx-auto max-w-7xl px-4 md:px-6 lg:px-8";
 
 /* ---------- Page ---------- */
 
@@ -130,13 +130,13 @@ export default function Home() {
     <div className="bg-stone-50 text-stone-900">
 
 
-      <section aria-label="Mise en avant" className="py-20">
-        <div className={`${container} grid grid-cols-2 items-center gap-16`}>
+      <section aria-label="Mise en avant" className="py-8 md:py-16 lg:py-20">
+        <div className={`${container} grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-16`}>
           <div className="flex max-w-140 flex-col">
             <p className="text-xs font-semibold tracking-widest text-brand-700 uppercase">
               Collection hiver 2026
             </p>
-            <h1 className="mt-4 font-display text-6xl font-medium tracking-tight">
+            <h1 className="mt-4 font-display text-4xl font-medium tracking-tight md:text-5xl lg:text-6xl">
               Trouvez la signature qui vous ressemble.
             </h1>
             <p className="mt-6 text-lg text-stone-700">
@@ -144,7 +144,7 @@ export default function Home() {
               échantillons offerts à chaque commande et un quiz olfactif pour
               choisir sans se tromper.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-col gap-3 md:flex-row md:flex-wrap">
               <Button href="#nouveautes" size="lg">
                 Découvrir la collection <ArrowRightIcon />
               </Button>
@@ -155,7 +155,7 @@ export default function Home() {
           </div>
 
 
-          <div className="relative h-130 overflow-hidden rounded-3xl">
+          <div className="relative h-85 overflow-hidden rounded-3xl md:h-110 lg:h-130">
             <img
               src={heroImage}
               alt="Sillage - Page d'Accueil"
@@ -165,7 +165,7 @@ export default function Home() {
             {/* Petite carte en position absolute par rapport à l'image */}
             <a
               href="#"
-              className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-stone-200 bg-white py-3 pr-4 pl-3 text-stone-900 shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500">
+              className="absolute bottom-4 left-4 flex md:bottom-6 md:left-6 items-center gap-3 rounded-2xl border border-stone-200 bg-white py-3 pr-4 pl-3 text-stone-900 shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500">
               <span className="size-12 shrink-0 overflow-hidden rounded-full bg-brand-100">
                 <img
                   src={shalimarPerfume}
