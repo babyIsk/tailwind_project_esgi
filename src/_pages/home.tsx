@@ -218,13 +218,9 @@ export default function Home() {
 
             <div role="group" className="flex flex-wrap gap-2">
               {filters.map((label) => (
-                <button
-                  key={label}
-                  type="button"
-                  className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-stone-500 bg-white px-4.5 py-2 text-sm font-medium text-stone-700 transition hover:border-stone-900 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 active:scale-97"
-                >
+                <Button href="#" variant="secondary" size="sm">
                   {label}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
