@@ -25,10 +25,11 @@ export default function ProductCard({ product }: { product: Product }) {
         <div className="absolute top-3 left-3 z-20">
           <Badge text={product.badge.label} variant={product.badge.variant} />
         </div>
-        {/* Cœur décoratif : il ne fait rien au clic */}
+
         <span className="absolute top-2 right-2 z-20 inline-flex size-11 items-center justify-center text-stone-900">
           <HeartIcon />
         </span>
+        
         <img
           src={product.image}
           alt={`Flacon ${product.name}, ${product.brand}`}
@@ -50,12 +51,14 @@ export default function ProductCard({ product }: { product: Product }) {
         </h3>
         <p className="text-sm text-stone-700">{product.format}</p>
         <Rating value={product.rating} reviews={product.reviews} />
+
         <div className="relative z-20 mt-auto flex items-center justify-between gap-2 pt-2.5">
           <p className="text-xl font-semibold">{euro(product.price)}</p>
           <Button href="#" variant="secondary" size="sm">
-            Ajouter<span className="sr-only"> {product.name} au panier</span>
+            Ajouter
           </Button>
         </div>
+        
       </div>
     </article>
   );

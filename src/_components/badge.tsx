@@ -8,11 +8,10 @@ const variants = {
 };
 
 type BadgeProps = {
-  text: string;
-  variant: BadgeVariant;
+  text: string; // le texte à afficher
+  variant: BadgeVariant; // la couleur du badge, soir dark, soit prune, soit gold
 };
 
-/* Petite étiquette en capitales : « Nouveau », « Exclusivité »… */
 export default function Badge({ text, variant }: BadgeProps) {
   return (
     <span
