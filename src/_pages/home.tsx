@@ -80,9 +80,8 @@ const products: Product[] = [
     format: "Eau de toilette · 100 ml",
     rating: "4,5",
     reviews: 204,
-    price: 59,
-    oldPrice: 74,
-    badge: { label: "−20 %", variant: "sale" },
+    price: 74,
+    badge: { label: "Best-seller", variant: "dark" },
     image: manPerfume,
   },
   {

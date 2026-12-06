@@ -1,10 +1,9 @@
-export type BadgeVariant = "dark" | "new" | "sale" | "gold";
+export type BadgeVariant = "dark" | "new" | "gold";
 
 // Les couleurs de chaque type de badge
 const variants = {
   dark: "bg-stone-900 text-white",
   new: "bg-brand-100 text-brand-800",
-  sale: "bg-red-800 text-white",
   gold: "bg-gold-200 text-gold-800",
 };
 
@@ -13,7 +12,7 @@ type BadgeProps = {
   variant: BadgeVariant;
 };
 
-/* Petite étiquette en capitales : « Nouveau », « −20 % »… */
+/* Petite étiquette en capitales : « Nouveau », « Exclusivité »… */
 export default function Badge({ text, variant }: BadgeProps) {
   return (
     <span

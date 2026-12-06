@@ -11,7 +11,6 @@ export type Product = {
   rating: string;
   reviews: number;
   price: number;
-  oldPrice?: number;
   badge: { label: string; variant: BadgeVariant };
   image?: string;
 };
@@ -20,8 +19,6 @@ const euro = (value: number) => `${value} €`;
 
 /** Carte produit : toute la carte est cliquable (lien étiré sur le titre), sauf les boutons. */
 export default function ProductCard({ product }: { product: Product }) {
-  const isSale = product.oldPrice !== undefined;
-
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white transition duration-300 ease-out focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-brand-500 hover:-translate-y-1 hover:shadow-lg">
       <div className="relative flex aspect-4/5 items-center justify-center overflow-hidden bg-stone-100">
@@ -64,17 +61,7 @@ export default function ProductCard({ product }: { product: Product }) {
         <p className="text-sm text-stone-700">{product.format}</p>
         <Rating value={product.rating} reviews={product.reviews} />
         <div className="relative z-20 mt-auto flex items-center justify-between gap-2 pt-2.5">
-          <p
-            className={`text-xl font-semibold ${isSale ? "text-red-800" : ""}`}
-          >
-            {euro(product.price)}
-            {isSale && (
-              <span className="ml-1.5 text-sm font-normal text-stone-600 line-through">
-                <span className="sr-only">au lieu de </span>
-                {euro(product.oldPrice!)}
-              </span>
-            )}
-          </p>
+          <p className="text-xl font-semibold">{euro(product.price)}</p>
           <Button href="#" variant="secondary" size="sm">
             Ajouter<span className="sr-only"> {product.name} au panier</span>
           </Button>
