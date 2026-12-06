@@ -1,4 +1,3 @@
-import { useState } from "react";
 import Button from "../_components/button";
 import FamilyCard from "../_components/familyCard";
 import NewsletterForm from "../_components/newsletterForm";
@@ -57,7 +56,6 @@ const products: Product[] = [
     reviews: 312,
     price: 98,
     badge: { label: "Best-seller", variant: "dark" },
-    gender: "unisexe",
     image: shalimarPerfume,
   },
   {
@@ -69,7 +67,6 @@ const products: Product[] = [
     reviews: 128,
     price: 86,
     badge: { label: "Nouveau", variant: "new" },
-    gender: "femme",
     image: tresorPerfume,
   },
   {
@@ -82,7 +79,6 @@ const products: Product[] = [
     price: 59,
     oldPrice: 74,
     badge: { label: "−20 %", variant: "sale" },
-    gender: "homme",
     image: manPerfume,
   },
   {
@@ -94,19 +90,11 @@ const products: Product[] = [
     reviews: 96,
     price: 68,
     badge: { label: "Exclusivité", variant: "gold" },
-    gender: "unisexe",
     // image à ajouter
   },
 ];
 
-const filters = [
-  { value: "tous", label: "Tous" },
-  { value: "femme", label: "Femme" },
-  { value: "homme", label: "Homme" },
-  { value: "unisexe", label: "Unisexe" },
-] as const;
-
-type Filter = (typeof filters)[number]["value"];
+const filters = ["Tous", "Femme", "Homme", "Unisexe"];
 
 const perks = [
   {
@@ -133,11 +121,6 @@ const container = "mx-auto max-w-7xl px-8";
 /* ---------- Page ---------- */
 
 export default function Home() {
-  const [filter, setFilter] = useState<Filter>("tous");
-  const visibleProducts = products.filter(
-    (p) => filter === "tous" || p.gender === filter,
-  );
-
   return (
     <div className="bg-stone-50 text-stone-900">
       {/* Hero */}
@@ -237,12 +220,11 @@ export default function Home() {
               aria-label="Filtrer par genre"
               className="flex flex-wrap gap-2"
             >
-              {filters.map(({ value, label }) => (
+              {filters.map((label, index) => (
                 <button
-                  key={value}
+                  key={label}
                   type="button"
-                  aria-pressed={filter === value}
-                  onClick={() => setFilter(value)}
+                  aria-pressed={index === 0}
                   className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-stone-500 bg-white px-4.5 py-2 text-sm font-medium text-stone-700 transition hover:border-stone-900 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 active:scale-97 aria-pressed:border-brand-700 aria-pressed:bg-brand-100 aria-pressed:text-brand-800"
                 >
                   {label}
@@ -251,7 +233,7 @@ export default function Home() {
             </div>
           </div>
           <div className="grid grid-cols-4 gap-6">
-            {visibleProducts.map((product) => (
+            {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>

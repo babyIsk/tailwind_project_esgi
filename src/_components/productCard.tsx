@@ -14,7 +14,6 @@ export type Product = {
   price: number;
   oldPrice?: number;
   badge: { label: string; variant: BadgeVariant };
-  gender: "femme" | "homme" | "unisexe";
   image?: string;
 };
 
