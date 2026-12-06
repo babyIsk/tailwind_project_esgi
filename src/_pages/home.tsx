@@ -302,14 +302,14 @@ export default function Home() {
       </section>
 
       {/* Newsletter */}
-      <section className="pb-20">
+      <section className="pb-12 md:pb-16 lg:pb-20">
         <div className={container}>
-          <div className="grid grid-cols-2 items-center gap-12 rounded-3xl bg-brand-100 p-16">
+          <div className="grid grid-cols-1 items-center gap-7 rounded-3xl bg-brand-100 p-8 md:p-12 lg:grid-cols-2 lg:gap-12 lg:p-16">
             <div className="flex max-w-110 flex-col gap-3">
               <p className="text-xs font-semibold tracking-widest text-brand-700 uppercase">
                 La lettre Sillage
               </p>
-              <h2 className="font-display text-4xl tracking-tight font-medium">
+              <h2 className="font-display text-3xl tracking-tight font-medium lg:text-4xl">
                 −10 % sur votre première commande
               </h2>
               <p className="text-stone-700">
@@ -322,7 +322,7 @@ export default function Home() {
               <label className="text-md font-medium">
                 Adresse e-mail
               </label>
-              <div className="flex gap-3">
+              <div className="flex flex-col gap-3 md:flex-row">
                 <input
                   type="email"
                   placeholder="nom@exemple.fr"
