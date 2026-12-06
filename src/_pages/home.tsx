@@ -285,7 +285,7 @@ export default function Home() {
           
           <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 rounded-2xl border border-stone-200 bg-white p-8">
             {perks.map(({ title, text, icon }) => (
-              <li key={title} className="flex items-center justify-center gap-4 md:justify-start">
+              <li key={title} className="flex items-center gap-4">
                 <span className="inline-flex size-12 items-center justify-center rounded-full bg-brand-100 text-brand-800">
                   {icon}
                 </span>
