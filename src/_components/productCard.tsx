@@ -9,7 +9,7 @@ export type Product = {
   brand: string;
   name: string;
   format: string;
-  rating: number;
+  rating: string;
   reviews: number;
   price: number;
   oldPrice?: number;
