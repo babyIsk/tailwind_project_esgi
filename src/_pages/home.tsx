@@ -316,17 +316,16 @@ export default function Home() {
                 privées.
               </p>
             </div>
-            {/* Formulaire simple : pas d'envoi ni de validation */}
+            
             <form className="flex w-full max-w-130 flex-col gap-4">
-              <label htmlFor="nl-email" className="text-sm font-medium">
+              <label className="text-md font-medium">
                 Adresse e-mail
               </label>
               <div className="flex gap-3">
                 <input
-                  id="nl-email"
                   type="email"
                   placeholder="nom@exemple.fr"
-                  className="min-h-12 flex-1 rounded-lg border border-stone-500 bg-white px-4 py-3 placeholder:text-stone-600 hover:border-stone-700 focus:border-brand-700 focus:outline-2 focus:outline-offset-2 focus:outline-brand-500"
+                  className="min-h-12 flex-1 rounded-lg border border-stone-500 bg-white px-4 placeholder:text-stone-600 hover:border-stone-700 focus:border-brand-700 focus:outline-2 focus:outline-offset-2 focus:outline-brand-500"
                 />
                 <Button href="#" className="min-h-12">
                   S’inscrire
@@ -336,7 +335,7 @@ export default function Home() {
                 <input
                   type="checkbox"
                   defaultChecked
-                  className="mt-0.5 size-4.5 accent-brand-700"
+                  className="size-4.5 accent-brand-700"
                 />
                 J’accepte de recevoir la lettre Sillage (2 envois par mois,
                 désinscription en un clic).
