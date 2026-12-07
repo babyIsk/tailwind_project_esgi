@@ -246,8 +246,8 @@ export default function Home() {
       {/* Bannièrre quiz olfactif */}
       <section id="quiz" className="py-12 md:py-16 lg:py-20">
         <div className={container}>
-          <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-brand-700 p-8 md:grid-cols-[1.2fr_0.8fr] md:p-12 lg:p-16">
-            <div className="flex flex-col gap-4 text-white">
+          <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-brand-700 p-8 md:grid-cols-[1.2fr_0.8fr] dark:bg-brand-300 md:p-12 lg:p-16">
+            <div className="flex flex-col gap-4 text-white dark:text-brand-950">
               <p className="text-sm font-bold tracking-widest uppercase">
                 Quiz olfactif · 2 minutes
               </p>
