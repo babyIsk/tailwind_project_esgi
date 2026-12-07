@@ -26,7 +26,7 @@ export default function ProductCard({ product }: { product: Product }) {
           <Badge text={product.badge.label} variant={product.badge.variant} />
         </div>
 
-        <span className="absolute top-3 right-3 z-20 inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-white text-stone-900 dark:bg-stone-900 dark:text-stone-100">
+        <span className="absolute top-3 right-3 z-20 inline-flex size-7 md:size-10 cursor-pointer items-center justify-center rounded-full bg-white text-stone-900 dark:bg-stone-900 dark:text-stone-100">
           <HeartIcon />
         </span>
         
