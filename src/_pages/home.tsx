@@ -128,19 +128,19 @@ const container = "mx-auto max-w-7xl px-4 md:px-6 lg:px-8";
 
 export default function Home() {
   return (
-    <div className="bg-stone-50 text-stone-900">
+    <div className="bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
 
 
       <section aria-label="Mise en avant" className="py-8 md:py-16 lg:py-20">
         <div className={`${container} grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-16`}>
           <div className="flex max-w-140 flex-col">
-            <p className="text-xs font-semibold tracking-widest text-brand-700 uppercase">
+            <p className="text-xs font-semibold tracking-widest text-brand-700 uppercase dark:text-brand-300">
               Collection hiver 2026
             </p>
             <h1 className="mt-4 font-display text-4xl font-medium tracking-tight md:text-5xl lg:text-6xl">
               Trouvez la signature qui vous ressemble.
             </h1>
-            <p className="mt-6 text-lg text-stone-700">
+            <p className="mt-6 text-lg text-stone-700 dark:text-stone-300">
               Des parfums de maisons indépendantes et iconiques, deux
               échantillons offerts à chaque commande et un quiz olfactif pour
               choisir sans se tromper.
@@ -166,8 +166,8 @@ export default function Home() {
             {/* Petite carte en position absolute par rapport à l'image */}
             <a
               href="#"
-              className="absolute bottom-4 left-4 flex md:bottom-6 md:left-6 items-center gap-3 rounded-2xl border border-stone-200 bg-white py-3 pr-4 pl-3 text-stone-900 shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500">
-              <span className="size-12 shrink-0 overflow-hidden rounded-full bg-brand-100">
+              className="absolute bottom-4 left-4 flex md:bottom-6 md:left-6 items-center gap-3 rounded-2xl border border-stone-200 bg-white py-3 pr-4 pl-3 text-stone-900 shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 dark:focus-visible:outline-brand-300">
+              <span className="size-12 shrink-0 overflow-hidden rounded-full bg-brand-100 dark:bg-brand-900">
                 <img
                   src={shalimarPerfume}
                   alt=""
@@ -175,7 +175,7 @@ export default function Home() {
                 />
               </span>
               <div className="flex flex-col">
-                <span className="text-[11px] font-semibold tracking-widest text-brand-700 uppercase">
+                <span className="text-[11px] font-semibold tracking-widest text-brand-700 uppercase dark:text-brand-300">
                   Best-seller
                 </span>
                 <span className="font-medium">Ambre Nocturne</span>
