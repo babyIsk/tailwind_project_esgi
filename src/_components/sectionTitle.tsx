@@ -6,7 +6,7 @@ export default function SectionTitle({
 }: SectionTitleProps) {
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-xs font-semibold tracking-[0.2em] text-brand-700 uppercase">
+      <p className="text-xs font-semibold tracking-[0.2em] text-brand-700 uppercase dark:text-brand-300">
         {eyebrow}
       </p>
       <h2

@@ -197,7 +197,7 @@ export default function Home() {
               eyebrow="Familles olfactives"
               title="Explorer par envie"
             />
-            <a href="#" className="text-sm whitespace-nowrap text-brand-700 underline decoration-1 underline-offset-4 transition-colors hover:text-brand-800 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 active:text-brand-900">
+            <a href="#" className="text-sm whitespace-nowrap text-brand-700 underline decoration-1 underline-offset-4 transition-colors hover:text-brand-800 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 active:text-brand-900 dark:text-brand-300 dark:hover:text-brand-200 dark:focus-visible:outline-brand-300 dark:active:text-brand-400">
               Tout voir
             </a>
           </div>
