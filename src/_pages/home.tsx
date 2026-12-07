@@ -285,15 +285,15 @@ export default function Home() {
       <section className="pb-12 md:pb-16 lg:pb-20">
         <div className={container}>
           
-          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 rounded-2xl border border-stone-200 bg-white p-8">
+          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 rounded-2xl border border-stone-200 bg-white p-8 dark:border-stone-700 dark:bg-stone-900">
             {perks.map(({ title, text, icon }) => (
               <li key={title} className="flex items-center gap-4">
-                <span className="inline-flex size-12 items-center justify-center rounded-full bg-brand-100 text-brand-800">
+                <span className="inline-flex size-12 items-center justify-center rounded-full bg-brand-100 text-brand-800 dark:bg-brand-900 dark:text-brand-100">
                   {icon}
                 </span>
                 <span className="flex flex-col">
                   <span className="font-medium">{title}</span>
-                  <span className="text-sm text-stone-700">{text}</span>
+                  <span className="text-sm text-stone-700 dark:text-stone-300">{text}</span>
                 </span>
               </li>
             ))}
