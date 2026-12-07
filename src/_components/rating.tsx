@@ -9,7 +9,7 @@ type RatingProps = {
 export default function Rating({ value, reviews }: RatingProps) {
   return (
     <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm">
-      <span className="inline-flex gap-0.5 text-gold-600">
+      <span className="inline-flex gap-0.5 text-gold-600 dark:text-gold-400">
         <StarIcon />
         <StarIcon />
         <StarIcon />
@@ -17,7 +17,7 @@ export default function Rating({ value, reviews }: RatingProps) {
         <StarIcon />
       </span>
       <span aria-hidden="true">{value}</span>
-      <span className="text-stone-600">({reviews} avis)</span>
+      <span className="text-stone-600 dark:text-stone-400">({reviews} avis)</span>
     </div>
   );
 }

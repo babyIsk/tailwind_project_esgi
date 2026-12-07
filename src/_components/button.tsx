@@ -9,11 +9,11 @@ const base = // les classes tailwind communes aux boutons
 const variants: Record<Variant, string> = {
   // les classes tailwind qui different
   primary:
-    "border-transparent bg-brand-700 text-white hover:bg-brand-800 hover:shadow-lg active:bg-brand-900 active:shadow-none focus-visible:outline-brand-500",
+    "border-transparent bg-brand-700 text-white hover:bg-brand-800 hover:shadow-lg active:bg-brand-900 active:shadow-none focus-visible:outline-brand-500 dark:bg-brand-300 dark:text-brand-950 dark:hover:bg-brand-200 dark:active:bg-brand-400 dark:focus-visible:outline-brand-300",
   secondary:
-    "border-stone-900 text-stone-900 hover:border-stone-900 hover:bg-stone-900 hover:text-white active:border-stone-700 active:bg-stone-700 focus-visible:outline-brand-500",
+    "border-stone-900 text-stone-900 hover:border-stone-900 hover:bg-stone-900 hover:text-white active:border-stone-700 active:bg-stone-700 focus-visible:outline-brand-500 dark:border-stone-100 dark:text-stone-100 dark:hover:border-stone-100 dark:hover:bg-stone-100 dark:hover:text-stone-900 dark:active:border-stone-300 dark:active:bg-stone-300 dark:focus-visible:outline-brand-300",
   inverse:
-    "border-transparent bg-white text-brand-700 hover:bg-stone-100 active:bg-stone-200 focus-visible:outline-white",
+    "border-transparent bg-white text-brand-700 hover:bg-stone-100 active:bg-stone-200 focus-visible:outline-white dark:bg-brand-950 dark:text-brand-300 dark:hover:bg-stone-900 dark:active:bg-stone-800 dark:focus-visible:outline-brand-950",
 };
 
 const sizes: Record<Size, string> = {

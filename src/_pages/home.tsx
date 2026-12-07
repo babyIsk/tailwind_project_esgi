@@ -128,19 +128,19 @@ const container = "mx-auto max-w-7xl px-4 md:px-6 lg:px-8";
 
 export default function Home() {
   return (
-    <div className="bg-stone-50 text-stone-900">
+    <div className="bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
 
 
       <section aria-label="Mise en avant" className="py-8 md:py-16 lg:py-20">
         <div className={`${container} grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-16`}>
           <div className="flex max-w-140 flex-col">
-            <p className="text-xs font-semibold tracking-widest text-brand-700 uppercase">
+            <p className="text-xs font-semibold tracking-widest text-brand-700 uppercase dark:text-brand-300">
               Collection hiver 2026
             </p>
             <h1 className="mt-4 font-display text-4xl font-medium tracking-tight md:text-5xl lg:text-6xl">
               Trouvez la signature qui vous ressemble.
             </h1>
-            <p className="mt-6 text-lg text-stone-700">
+            <p className="mt-6 text-lg text-stone-700 dark:text-stone-300">
               Des parfums de maisons indépendantes et iconiques, deux
               échantillons offerts à chaque commande et un quiz olfactif pour
               choisir sans se tromper.
@@ -166,8 +166,8 @@ export default function Home() {
             {/* Petite carte en position absolute par rapport à l'image */}
             <a
               href="#"
-              className="absolute bottom-4 left-4 flex md:bottom-6 md:left-6 items-center gap-3 rounded-2xl border border-stone-200 bg-white py-3 pr-4 pl-3 text-stone-900 shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500">
-              <span className="size-12 shrink-0 overflow-hidden rounded-full bg-brand-100">
+              className="absolute bottom-4 left-4 flex md:bottom-6 md:left-6 items-center gap-3 rounded-2xl border border-stone-200 bg-white py-3 pr-4 pl-3 text-stone-900 shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 dark:focus-visible:outline-brand-300">
+              <span className="size-12 shrink-0 overflow-hidden rounded-full bg-brand-100 dark:bg-brand-900">
                 <img
                   src={shalimarPerfume}
                   alt=""
@@ -175,7 +175,7 @@ export default function Home() {
                 />
               </span>
               <div className="flex flex-col">
-                <span className="text-[11px] font-semibold tracking-widest text-brand-700 uppercase">
+                <span className="text-[11px] font-semibold tracking-widest text-brand-700 uppercase dark:text-brand-300">
                   Best-seller
                 </span>
                 <span className="font-medium">Ambre Nocturne</span>
@@ -197,7 +197,7 @@ export default function Home() {
               eyebrow="Familles olfactives"
               title="Explorer par envie"
             />
-            <a href="#" className="text-sm whitespace-nowrap text-brand-700 underline decoration-1 underline-offset-4 transition-colors hover:text-brand-800 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 active:text-brand-900">
+            <a href="#" className="text-sm text-brand-700 underline decoration-1 underline-offset-4 transition-colors hover:text-brand-800 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 active:text-brand-900 dark:text-brand-300 dark:hover:text-brand-200 dark:focus-visible:outline-brand-300 dark:active:text-brand-400">
               Tout voir
             </a>
           </div>
@@ -213,7 +213,7 @@ export default function Home() {
       </section>
 
       {/* Nouveautés & best-sellers */}
-      <section className="border-y border-stone-200 bg-white py-12 md:py-16 lg:py-20">
+      <section className="border-y border-stone-200 bg-white py-12 dark:border-stone-700 dark:bg-stone-900 md:py-16 lg:py-20">
         <div className={container}>
           <div className="mb-8 flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
             <SectionTitle
@@ -246,8 +246,8 @@ export default function Home() {
       {/* Bannièrre quiz olfactif */}
       <section id="quiz" className="py-12 md:py-16 lg:py-20">
         <div className={container}>
-          <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-brand-700 p-8 md:grid-cols-[1.2fr_0.8fr] md:p-12 lg:p-16">
-            <div className="flex flex-col gap-4 text-white">
+          <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-brand-700 p-8 md:grid-cols-[1.2fr_0.8fr] dark:bg-brand-300 md:p-12 lg:p-16">
+            <div className="flex flex-col gap-4 text-white dark:text-brand-950">
               <p className="text-sm font-bold tracking-widest uppercase">
                 Quiz olfactif · 2 minutes
               </p>
@@ -285,15 +285,15 @@ export default function Home() {
       <section className="pb-12 md:pb-16 lg:pb-20">
         <div className={container}>
           
-          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 rounded-2xl border border-stone-200 bg-white p-8">
+          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 rounded-2xl border border-stone-200 bg-white p-8 dark:border-stone-700 dark:bg-stone-900">
             {perks.map(({ title, text, icon }) => (
               <li key={title} className="flex items-center gap-4">
-                <span className="inline-flex size-12 items-center justify-center rounded-full bg-brand-100 text-brand-800">
+                <span className="inline-flex size-12 items-center justify-center rounded-full bg-brand-100 text-brand-800 dark:bg-brand-900 dark:text-brand-100">
                   {icon}
                 </span>
                 <span className="flex flex-col">
                   <span className="font-medium">{title}</span>
-                  <span className="text-sm text-stone-700">{text}</span>
+                  <span className="text-sm text-stone-700 dark:text-stone-300">{text}</span>
                 </span>
               </li>
             ))}
@@ -305,15 +305,15 @@ export default function Home() {
       {/* Newsletter */}
       <section className="pb-12 md:pb-16 lg:pb-20">
         <div className={container}>
-          <div className="grid grid-cols-1 items-center gap-7 rounded-3xl bg-brand-100 p-8 md:p-12 lg:grid-cols-2 lg:gap-12 lg:p-16">
+          <div className="grid grid-cols-1 items-center gap-7 rounded-3xl bg-brand-100 p-8 dark:bg-brand-950 md:p-12 lg:grid-cols-2 lg:gap-12 lg:p-16">
             <div className="flex max-w-110 flex-col gap-3">
-              <p className="text-xs font-semibold tracking-widest text-brand-700 uppercase">
+              <p className="text-xs font-semibold tracking-widest text-brand-700 uppercase dark:text-brand-300">
                 La lettre Sillage
               </p>
               <h2 className="font-display text-3xl tracking-tight font-medium lg:text-4xl">
                 −10 % sur votre première commande
               </h2>
-              <p className="text-stone-700">
+              <p className="text-stone-700 dark:text-stone-300">
                 Nouveautés en avant-première, conseils de nos experts et ventes
                 privées.
               </p>
@@ -327,17 +327,17 @@ export default function Home() {
                 <input
                   type="email"
                   placeholder="nom@exemple.fr"
-                  className="min-h-12 flex-1 rounded-lg border border-stone-500 bg-white px-4 placeholder:text-stone-600 hover:border-stone-700 focus:border-brand-700 focus:outline-2 focus:outline-offset-2 focus:outline-brand-500"
+                  className="min-h-12 flex-1 rounded-lg border border-stone-500 bg-white px-4 placeholder:text-stone-600 hover:border-stone-700 focus:border-brand-700 focus:outline-2 focus:outline-offset-2 focus:outline-brand-500 dark:bg-stone-900 dark:text-stone-100 dark:placeholder:text-stone-400 dark:hover:border-stone-300 dark:focus:border-brand-300 dark:focus:outline-brand-300"
                 />
                 <Button href="#" className="min-h-12">
                   S’inscrire
                 </Button>
               </div>
-              <label className="flex cursor-pointer items-start gap-2.5 text-sm text-stone-700">
+              <label className="flex cursor-pointer items-start gap-2.5 text-sm text-stone-700 dark:text-stone-300">
                 <input
                   type="checkbox"
                   defaultChecked
-                  className="size-4.5 accent-brand-700"
+                  className="size-4.5 accent-brand-700 dark:accent-brand-300"
                 />
                 J’accepte de recevoir la lettre Sillage (2 envois par mois,
                 désinscription en un clic).
