@@ -20,7 +20,7 @@ const euro = (value: number) => `${value} €`;
 /** Carte produit : toute la carte est cliquable (lien étiré sur le titre), sauf les boutons. */
 export default function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white transition duration-300 ease-out focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-brand-500 hover:-translate-y-1 hover:shadow-lg">
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white transition duration-300 ease-out focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-brand-500 hover:-translate-y-1 hover:shadow-lg dark:border-stone-700 dark:bg-stone-900 dark:focus-within:outline-brand-300">
       <div className="relative aspect-4/5 overflow-hidden">
         <div className="absolute top-3 left-3 z-20">
           <Badge text={product.badge.label} variant={product.badge.variant} />
@@ -38,18 +38,18 @@ export default function ProductCard({ product }: { product: Product }) {
       </div>
 
       <div className="flex flex-1 flex-col gap-1.5 p-3.5 md:p-5">
-        <p className="text-xs font-semibold tracking-[0.14em] text-stone-700 uppercase">
+        <p className="text-xs font-semibold tracking-[0.14em] text-stone-700 uppercase dark:text-stone-300">
           {product.brand}
         </p>
         <h3 className="text-base font-medium md:text-lg">
           <a
             href="#"
-            className="transition-colors group-hover:text-brand-700 focus-visible:outline-none"
+            className="transition-colors group-hover:text-brand-700 focus-visible:outline-none dark:group-hover:text-brand-300"
           >
             {product.name}
           </a>
         </h3>
-        <p className="text-sm text-stone-700">{product.format}</p>
+        <p className="text-sm text-stone-700 dark:text-stone-300">{product.format}</p>
         <Rating value={product.rating} reviews={product.reviews} />
 
         <div className="relative z-20 mt-auto flex flex-wrap items-center justify-between gap-2 pt-2.5">
