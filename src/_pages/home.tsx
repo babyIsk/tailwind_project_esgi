@@ -305,15 +305,15 @@ export default function Home() {
       {/* Newsletter */}
       <section className="pb-12 md:pb-16 lg:pb-20">
         <div className={container}>
-          <div className="grid grid-cols-1 items-center gap-7 rounded-3xl bg-brand-100 p-8 md:p-12 lg:grid-cols-2 lg:gap-12 lg:p-16">
+          <div className="grid grid-cols-1 items-center gap-7 rounded-3xl bg-brand-100 p-8 dark:bg-brand-950 md:p-12 lg:grid-cols-2 lg:gap-12 lg:p-16">
             <div className="flex max-w-110 flex-col gap-3">
-              <p className="text-xs font-semibold tracking-widest text-brand-700 uppercase">
+              <p className="text-xs font-semibold tracking-widest text-brand-700 uppercase dark:text-brand-300">
                 La lettre Sillage
               </p>
               <h2 className="font-display text-3xl tracking-tight font-medium lg:text-4xl">
                 −10 % sur votre première commande
               </h2>
-              <p className="text-stone-700">
+              <p className="text-stone-700 dark:text-stone-300">
                 Nouveautés en avant-première, conseils de nos experts et ventes
                 privées.
               </p>
@@ -327,17 +327,17 @@ export default function Home() {
                 <input
                   type="email"
                   placeholder="nom@exemple.fr"
-                  className="min-h-12 flex-1 rounded-lg border border-stone-500 bg-white px-4 placeholder:text-stone-600 hover:border-stone-700 focus:border-brand-700 focus:outline-2 focus:outline-offset-2 focus:outline-brand-500"
+                  className="min-h-12 flex-1 rounded-lg border border-stone-500 bg-white px-4 placeholder:text-stone-600 hover:border-stone-700 focus:border-brand-700 focus:outline-2 focus:outline-offset-2 focus:outline-brand-500 dark:bg-stone-900 dark:text-stone-100 dark:placeholder:text-stone-400 dark:hover:border-stone-300 dark:focus:border-brand-300 dark:focus:outline-brand-300"
                 />
                 <Button href="#" className="min-h-12">
                   S’inscrire
                 </Button>
               </div>
-              <label className="flex cursor-pointer items-start gap-2.5 text-sm text-stone-700">
+              <label className="flex cursor-pointer items-start gap-2.5 text-sm text-stone-700 dark:text-stone-300">
                 <input
                   type="checkbox"
                   defaultChecked
-                  className="size-4.5 accent-brand-700"
+                  className="size-4.5 accent-brand-700 dark:accent-brand-300"
                 />
                 J’accepte de recevoir la lettre Sillage (2 envois par mois,
                 désinscription en un clic).
