@@ -6,7 +6,7 @@ import { BagIcon, HeartIcon, MoonIcon, SearchIcon, SunIcon, UserIcon } from './i
 const links = ['Nouveautés', 'Parfums femme', 'Parfums homme', 'Unisexe', 'Coffrets', 'Marques', 'Offres']
 
 const iconBtn =
-  'inline-flex size-11 items-center justify-center rounded-full text-stone-900 transition hover:bg-stone-200 active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 dark:text-stone-100 dark:hover:bg-stone-800 dark:focus-visible:outline-brand-300'
+  'inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-stone-900 transition hover:bg-stone-200 active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 dark:text-stone-100 dark:hover:bg-stone-800 dark:focus-visible:outline-brand-300'
 
 export default function Navbar() {
   const [dark, setDark] = useState(() => localStorage.getItem('theme') === 'dark')
