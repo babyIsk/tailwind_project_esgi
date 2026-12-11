@@ -18,15 +18,15 @@ const legalLinks = ['Mentions légales', 'CGV', 'Confidentialité', 'Cookies']
 
 // classes tailwinds communes aux liens donc je le définis ici Pour + de lisibilité
 const link =
-  'inline-flex min-h-8 items-center text-sm text-stone-700 transition-colors hover:text-brand-700 hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-500'
+  'inline-flex min-h-8 items-center text-sm text-stone-700 transition-colors hover:text-brand-700 hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-500 dark:text-stone-300 dark:hover:text-brand-300 dark:focus-visible:outline-brand-300'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-stone-200 bg-white text-stone-700">
+    <footer className="border-t border-stone-200 bg-white text-stone-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300">
       <div className="mx-auto max-w-7xl px-4 pt-12 pb-8 sm:px-8 lg:pt-16">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-12">
           <div className="flex max-w-xs flex-col gap-4 sm:col-span-3 lg:col-span-1">
-            <a href="#" className="font-display text-2xl font-semibold tracking-widest text-stone-900 hover:text-brand-700">
+            <a href="#" className="font-display text-2xl font-semibold tracking-widest text-stone-900 hover:text-brand-700 dark:text-stone-100 dark:hover:text-brand-300">
               SILLAGE
             </a>
             <p className="text-sm">
@@ -35,8 +35,8 @@ export default function Footer() {
             <ul aria-label="Réseaux sociaux" className="-ml-1 flex gap-2">
               {socials.map(({ name, svgIcon }) => (
                 <li key={name}>
-                  <a href="#" className="group flex min-w-19 flex-col items-center gap-1.5 rounded-xl px-1 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
-                    <span className="flex size-11 items-center justify-center rounded-full border border-stone-300 bg-stone-50 text-stone-900 transition group-hover:-translate-y-0.5 group-hover:border-brand-700 group-hover:bg-brand-700 group-hover:text-white group-active:scale-95">
+                  <a href="#" className="group flex min-w-19 flex-col items-center gap-1.5 rounded-xl px-1 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 dark:text-stone-300 dark:hover:text-brand-300 dark:focus-visible:outline-brand-300">
+                    <span className="flex size-11 items-center justify-center rounded-full border border-stone-300 bg-stone-50 text-stone-900 transition group-hover:-translate-y-0.5 group-hover:border-brand-700 group-hover:bg-brand-700 group-hover:text-white group-active:scale-95 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:group-hover:border-brand-300 dark:group-hover:bg-brand-300 dark:group-hover:text-brand-950">
                       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-5">
                         <path d={svgIcon} />
                       </svg>
@@ -50,7 +50,7 @@ export default function Footer() {
 
           {columns.map(({ title, links }) => (
             <div key={title} className="flex flex-col gap-3">
-              <h2 className="text-xs font-semibold text-stone-900 tracking-wide">{title}</h2>
+              <h2 className="text-xs font-semibold text-stone-900 tracking-wide dark:text-stone-100">{title}</h2>
               <ul className="flex flex-col">
                 {links.map((l) => (
                   <li key={l}>
@@ -62,7 +62,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-stone-200 pt-6 text-xs sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6">
+        <div className="mt-10 flex flex-col gap-2 border-t border-stone-200 pt-6 dark:border-stone-800 text-xs sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6">
           <p>© 2026 Sillage — projet étudiant Tailwind CSS v4</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-1">
             {legalLinks.map((l) => (
