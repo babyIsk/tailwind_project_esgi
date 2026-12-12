@@ -45,12 +45,12 @@ export default function Navbar() {
           {open ? <CloseIcon /> : <MenuIcon />}
         </button>
 
-        <a
-          href="#"
+        <Link
+          to="/"
           className="justify-self-center font-display text-xl sm:text-2xl leading-none font-semibold tracking-[.18em] text-stone-900 hover:text-brand-700 md:text-3xl dark:text-stone-100 dark:hover:text-brand-300"
         >
           SILLAGE
-        </a>
+        </Link>
 
         <div className="flex items-center justify-self-end sm:gap-1 lg:order-last">
           {themeBtn()}

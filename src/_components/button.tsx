@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router";
 
 type Variant = "primary" | "secondary" | "inverse";
 type Size = "sm" | "md" | "lg";
@@ -24,26 +25,27 @@ const sizes: Record<Size, string> = {
 
 type ButtonProps = {
   children: ReactNode;
-  href: string;
+  href?: string;
+  to?: string;
+  type?: "button" | "submit";
   variant?: Variant;
   size?: Size;
   className?: string;
 };
 
-/** Bouton du site, toujours rendu comme un lien <a>. */
+/** Bouton du site : lien <a>, lien interne <Link> ou <button>. */
 export default function Button({
   children,
   href,
+  to,
+  type = "button",
   variant = "primary",
   size = "md",
   className = "",
 }: ButtonProps) {
-  return (
-    <a
-      href={href}
-      className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
-    >
-      {children}
-    </a>
-  );
+  const classes = `${base} ${variants[variant]} ${sizes[size]} ${className}`;
+
+  if (to) return <Link to={to} className={classes}>{children}</Link>;
+  if (href) return <a href={href} className={classes}>{children}</a>;
+  return <button type={type} className={classes}>{children}</button>;
 }
