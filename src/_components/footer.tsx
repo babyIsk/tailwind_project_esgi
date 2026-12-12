@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 
 // LES ICONES DES RESEAUS SOCIAUX PROVIENNENT DE simpleicons.org
 const socials = [
@@ -26,9 +27,9 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 pt-12 pb-8 sm:px-8 lg:pt-16">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-12">
           <div className="flex max-w-xs flex-col gap-4 sm:col-span-3 lg:col-span-1">
-            <a href="#" className="font-display text-2xl font-semibold tracking-widest text-stone-900 hover:text-brand-700 dark:text-stone-100 dark:hover:text-brand-300">
+            <Link to="/" className="font-display text-2xl font-semibold tracking-widest text-stone-900 hover:text-brand-700 dark:text-stone-100 dark:hover:text-brand-300">
               SILLAGE
-            </a>
+            </Link>
             <p className="text-sm">
               Parfumerie en ligne de maisons indépendantes et iconiques. Conseil personnalisé, échantillons offerts.
             </p>

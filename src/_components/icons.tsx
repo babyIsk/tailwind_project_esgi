@@ -202,3 +202,30 @@ export function CloseIcon() {
     </svg>
   );
 }
+
+export function EyeIcon() {
+  return (
+    <svg {...navIcon} className="size-5">
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
+
+export function EyeOffIcon() {
+  return (
+    <svg {...navIcon} className="size-5">
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+      <circle cx="12" cy="12" r="3" />
+      <path d="M4 4l16 16" />
+    </svg>
+  );
+}
+
+export function SparkleIcon() {
+  return (
+    <svg {...navIcon} className="size-5">
+      <path d="M12 4c.6 4.8 3.2 7.4 8 8-4.8.6-7.4 3.2-8 8-.6-4.8-3.2-7.4-8-8 4.8-.6 7.4-3.2 8-8Z" />
+    </svg>
+  );
+}
