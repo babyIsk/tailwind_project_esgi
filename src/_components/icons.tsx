@@ -131,3 +131,74 @@ export function CheckIcon() {
     </svg>
   );
 }
+
+/* Icônes de la navbar */
+const navIcon = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.6,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+export function SearchIcon() {
+  return (
+    <svg {...navIcon} className="size-[18px]">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+  );
+}
+
+export function SunIcon() {
+  return (
+    <svg {...navIcon} className="size-5">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </svg>
+  );
+}
+
+export function MoonIcon() {
+  return (
+    <svg {...navIcon} className="size-5">
+      <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+    </svg>
+  );
+}
+
+export function UserIcon() {
+  return (
+    <svg {...navIcon} className="size-[22px]">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+    </svg>
+  );
+}
+
+export function BagIcon() {
+  return (
+    <svg {...navIcon} className="size-[22px]">
+      <path d="M5.5 7h13l1 14h-15z" />
+      <path d="M9 10V6.5a3 3 0 0 1 6 0V10" />
+    </svg>
+  );
+}
+
+export function MenuIcon() {
+  return (
+    <svg {...navIcon} className="size-6">
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </svg>
+  );
+}
+
+export function CloseIcon() {
+  return (
+    <svg {...navIcon} className="size-6">
+      <path d="M6 6l12 12M18 6 6 18" />
+    </svg>
+  );
+}
