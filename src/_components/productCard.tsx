@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import Badge, { type BadgeVariant } from "./badge";
 import Button from "./button";
 import Rating from "./rating";
@@ -42,12 +43,12 @@ export default function ProductCard({ product }: { product: Product }) {
           {product.brand}
         </p>
         <h3 className="text-base font-medium md:text-lg">
-          <a
-            href="#"
+          <Link
+            to={`/produit/${product.id}`}
             className="transition-colors group-hover:text-brand-700 focus-visible:outline-none dark:group-hover:text-brand-300"
           >
             {product.name}
-          </a>
+          </Link>
         </h3>
         <p className="text-sm text-stone-700 dark:text-stone-300">{product.format}</p>
         <Rating value={product.rating} reviews={product.reviews} />

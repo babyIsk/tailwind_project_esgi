@@ -1,14 +1,17 @@
+import { useParams } from 'react-router'
 
+// La Navbar et le Footer sont déjà affichés autour de toutes les pages par App.tsx :
+// pas besoin de les importer ici.
 export default function ProductDetail() {
+  // Récupère l'id présent dans l'URL : /produit/:id
+  const { id } = useParams()
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-900">
-      <div className="rounded-2xl bg-white p-8 shadow-xl">
-        <h1 className="text-3xl font-bold text-blue-600">Détails du produit</h1>
-        <p className="mt-2 text-gray-500">React + TypeScript + Tailwind v4</p>
-        <button className="cursor-pointer mt-4 rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">
-          Cliquer
-        </button>
-      </div>
-    </div>
+    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-8">
+      <h1 className="font-display text-4xl font-semibold text-stone-900 dark:text-stone-100">
+        Fiche produit
+      </h1>
+      <p className="mt-2 text-stone-700 dark:text-stone-300">Produit n° {id}</p>
+    </section>
   )
 }
