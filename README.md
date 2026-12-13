@@ -24,7 +24,7 @@ Le projet répond aux exigences du sujet : design responsive, navigation fonctio
 |---|---|---|
 | [Node.js](https://nodejs.org/) | 22.x (LTS) | Environnement d'exécution |
 | [npm](https://www.npmjs.com/) | 10.x | Gestionnaire de paquets |
-| [Vite](https://vite.dev/) | 7.x | Serveur de développement et build |
+| [Vite](https://vite.dev/) | 8.x | Serveur de développement et build |
 | [React](https://react.dev/) | 19.x | Bibliothèque d'interface |
 | [TypeScript](https://www.typescriptlang.org/) | 5.x | Typage statique |
 | [Tailwind CSS](https://tailwindcss.com/) | 4.x | Framework CSS utilitaire |
@@ -59,9 +59,6 @@ Ouvrir ensuite [http://localhost:5173](http://localhost:5173) dans le navigateur
 | Commande | Description |
 |---|---|
 | `npm run dev` | Lance le serveur de développement avec rechargement automatique |
-| `npm run build` | Génère la version de production dans le dossier `dist/` |
-| `npm run preview` | Prévisualise localement la version de production |
-| `npm run lint` | Analyse le code avec ESLint |
 | `npm run format` | Formate tout le code avec Prettier |
 
 ## Structure du projet
@@ -90,6 +87,6 @@ Ouvrir ensuite [http://localhost:5173](http://localhost:5173) dans le navigateur
 
 | Membre | Tâches |
 |---|---|
-| **Aurore** | Pages de connexion et d'inscription, navbar, footer |
-| **Corentin** | Page d'accueil |
+| **Aurore** | Pages de connexion et d'inscription |
+| **Corentin** | Page d'accueil, navbar, footer |
 | **Babylone** | Page de détails |

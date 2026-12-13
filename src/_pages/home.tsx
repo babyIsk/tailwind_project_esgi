@@ -104,7 +104,7 @@ export default function Home() {
           <div className="relative h-85 overflow-hidden rounded-3xl md:h-110 lg:h-130">
             <img
               src={heroImage}
-              alt="Sillage - Page d'Accueil"
+              alt="Flacons de parfum Sillage"
               className="h-full w-full object-cover"
             />
 
