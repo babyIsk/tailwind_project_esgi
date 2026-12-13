@@ -1,20 +1,9 @@
 import { Link } from "react-router";
-import Badge, { type BadgeVariant } from "./badge";
 import Button from "./button";
 import Rating from "./rating";
 import { HeartIcon } from "./icons";
-
-export type Product = {
-  id: number;
-  brand: string;
-  name: string;
-  format: string;
-  rating: string;
-  reviews: number;
-  price: number;
-  badge: { label: string; variant: BadgeVariant };
-  image: string;
-};
+import { isCutout, type Product } from "../_data/products";
+import Badge from "./badge";
 
 const euro = (value: number) => `${value} €`;
 
@@ -22,7 +11,7 @@ const euro = (value: number) => `${value} €`;
 export default function ProductCard({ product }: { product: Product }) {
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white transition duration-300 ease-out focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-brand-500 hover:-translate-y-1 hover:shadow-lg dark:border-stone-700 dark:bg-stone-900 dark:focus-within:outline-brand-300">
-      <div className="relative aspect-4/5 overflow-hidden">
+      <div className="relative aspect-4/5 overflow-hidden bg-stone-100 dark:bg-stone-800">
         <div className="absolute top-3 left-3 z-20">
           <Badge text={product.badge.label} variant={product.badge.variant} />
         </div>
@@ -34,7 +23,7 @@ export default function ProductCard({ product }: { product: Product }) {
         <img
           src={product.image}
           alt={`Flacon ${product.name}, ${product.brand}`}
-          className="size-full object-cover transition duration-500 group-hover:scale-105 group-hover:-rotate-2"
+          className={`size-full ${isCutout(product.image) ? "object-contain p-6" : "object-cover"} transition duration-500 group-hover:scale-105 group-hover:-rotate-2`}
         />
       </div>
 
