@@ -1,4 +1,4 @@
-import { StarIcon } from "./icons";
+import Stars from "./stars";
 
 type RatingProps = {
   value: string; // ex. "4,8"
@@ -9,13 +9,8 @@ type RatingProps = {
 export default function Rating({ value, reviews }: RatingProps) {
   return (
     <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm">
-      <span className="inline-flex gap-0.5 text-gold-600 dark:text-gold-400">
-        <StarIcon />
-        <StarIcon />
-        <StarIcon />
-        <StarIcon />
-        <StarIcon />
-      </span>
+      <Stars rating={5} />
+      <span className="sr-only">Note {value} sur 5.</span>
       <span aria-hidden="true">{value}</span>
       <span className="text-stone-600 dark:text-stone-400">({reviews} avis)</span>
     </div>

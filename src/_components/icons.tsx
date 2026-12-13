@@ -229,3 +229,11 @@ export function SparkleIcon() {
     </svg>
   );
 }
+
+export function ChevronRightIcon() {
+  return (
+    <svg {...navIcon} className="size-3.5">
+      <path d="m9 6 6 6-6 6" />
+    </svg>
+  );
+}

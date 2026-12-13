@@ -1,19 +1,14 @@
 import Button from "../_components/button";
 import FamilyCard from "../_components/familyCard";
-import ProductCard, { type Product } from "../_components/productCard";
 import Rating from "../_components/rating";
 import SectionTitle from "../_components/sectionTitle";
-import {
-  ArrowRightIcon,
-  GiftIcon,
-  LockIcon,
-  ReturnIcon,
-  TruckIcon,
-} from "../_components/icons";
+import { ArrowRightIcon, GiftIcon, LockIcon, ReturnIcon, TruckIcon} from "../_components/icons";
 import heroImage from "../_assets/hero.jpg";
 import manPerfume from "../_assets/products/man-perfume.jpg";
 import shalimarPerfume from "../_assets/products/shalimar-guerlain-perfume.jpg";
 import tresorPerfume from "../_assets/products/tresor-perfume.jpg";
+import ProductCard from "../_components/productCard";
+import { products } from "../_data/products";
 
 /* ---------- Les famille olfactives ---------- */
 /* elles sont un peu spécial elles n'utilisent pas les couleurs du theme donc autant les mettrent ici */
@@ -44,56 +39,6 @@ const families = [
     name: "Gourmand",
     notes: "Praliné, café, tonka",
     gradient: "bg-linear-135 from-[#d8a98a] to-[#7a4a32]",
-  },
-];
-
-
-// liste des produits à afficher dans les nouveautés. A affciher avec un products.map
-// \u00A0 = espace insécable pour que ça reste sur une seule et meme ligne car sur téléphone les deux se séparaient
-const products: Product[] = [
-  {
-    id: 1,
-    brand: "Maison Orée",
-    name: "Ambre Nocturne",
-    format: "Eau de parfum · 50\u00A0ml",
-    rating: "4,8",
-    reviews: 312,
-    price: 155.99,
-    badge: { label: "Best-seller", variant: "dark" },
-    image: shalimarPerfume,
-  },
-  {
-    id: 2,
-    brand: "Atelier Lumen",
-    name: "Rose Poudrée",
-    format: "Eau de parfum · 50\u00A0ml",
-    rating: "4,6",
-    reviews: 128,
-    price: 88,
-    badge: { label: "Nouveau", variant: "new" },
-    image: tresorPerfume,
-  },
-  {
-    id: 3,
-    brand: "Verdane",
-    name: "Vétiver Sauvage",
-    format: "Eau de toilette · 100\u00A0ml",
-    rating: "4,5",
-    reviews: 204,
-    price: 77,
-    badge: { label: "Best-seller", variant: "dark" },
-    image: manPerfume,
-  },
-  {
-    id: 4,
-    brand: "Ondine & Co",
-    name: "Néroli Solaire",
-    format: "Eau de toilette · 75\u00A0ml",
-    rating: "4,7",
-    reviews: 96,
-    price: 68.99,
-    badge: { label: "Exclusivité", variant: "gold" },
-    image: shalimarPerfume,
   },
 ];
 
@@ -159,7 +104,7 @@ export default function Home() {
           <div className="relative h-85 overflow-hidden rounded-3xl md:h-110 lg:h-130">
             <img
               src={heroImage}
-              alt="Sillage - Page d'Accueil"
+              alt="Flacons de parfum Sillage"
               className="h-full w-full object-cover"
             />
 
@@ -213,7 +158,7 @@ export default function Home() {
       </section>
 
       {/* Nouveautés & best-sellers */}
-      <section className="border-y border-stone-200 bg-white py-12 dark:border-stone-700 dark:bg-stone-900 md:py-16 lg:py-20">
+      <section id="nouveautes" className="scroll-mt-32 border-y border-stone-200 bg-white py-12 dark:border-stone-700 dark:bg-stone-900 md:py-16 lg:py-20">
         <div className={container}>
           <div className="mb-8 flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
             <SectionTitle
@@ -231,7 +176,8 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-2 gap-3 md:gap-6 lg:grid-cols-4">
-            {products.map((product) => (
+            {/* seulement les 4 premiers produits du catalogue */}
+            {products.slice(0, 4).map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
@@ -244,7 +190,7 @@ export default function Home() {
       </section>
 
       {/* Bannièrre quiz olfactif */}
-      <section id="quiz" className="py-12 md:py-16 lg:py-20">
+      <section id="quiz" className="scroll-mt-32 py-12 md:py-16 lg:py-20">
         <div className={container}>
           <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-brand-700 p-8 md:grid-cols-[1.2fr_0.8fr] dark:bg-brand-300 md:p-12 lg:p-16">
             <div className="flex flex-col gap-4 text-white dark:text-brand-950">
