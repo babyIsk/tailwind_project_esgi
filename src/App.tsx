@@ -1,10 +1,10 @@
-import { Routes, Route } from 'react-router'
-import Home from './_pages/home'
-import Login from './_pages/login'
-import Register from './_pages/register'
-import ProductDetail from './_pages/productDetail'
-import Navbar from './_components/navbar'
-import Footer from './_components/footer'
+import { Routes, Route } from "react-router";
+import Home from "./_pages/home";
+import Login from "./_pages/login";
+import Register from "./_pages/register";
+import ProductDetail from "./_pages/productDetail";
+import Navbar from "./_components/navbar";
+import Footer from "./_components/footer";
 
 export default function App() {
   return (
@@ -20,5 +20,5 @@ export default function App() {
       </main>
       <Footer />
     </div>
-  )
+  );
 }

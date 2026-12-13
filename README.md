@@ -20,16 +20,16 @@ Le projet répond aux exigences du sujet : design responsive, navigation fonctio
 
 ## Technologies utilisées
 
-| Technologie | Version | Rôle |
-|---|---|---|
-| [Node.js](https://nodejs.org/) | 22.x (LTS) | Environnement d'exécution |
-| [npm](https://www.npmjs.com/) | 10.x | Gestionnaire de paquets |
-| [Vite](https://vite.dev/) | 8.x | Serveur de développement et build |
-| [React](https://react.dev/) | 19.x | Bibliothèque d'interface |
-| [TypeScript](https://www.typescriptlang.org/) | 5.x | Typage statique |
-| [Tailwind CSS](https://tailwindcss.com/) | 4.x | Framework CSS utilitaire |
-| [Prettier](https://prettier.io/) + [prettier-plugin-tailwindcss](https://github.com/tailwindlabs/prettier-plugin-tailwindcss) | 3.x / 0.x | Formatage du code et tri automatique des classes Tailwind |
-| [ESLint](https://eslint.org/) | 9.x | Analyse statique du code |
+| Technologie                                                                                                                   | Version    | Rôle                                                      |
+| ----------------------------------------------------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------- |
+| [Node.js](https://nodejs.org/)                                                                                                | 22.x (LTS) | Environnement d'exécution                                 |
+| [npm](https://www.npmjs.com/)                                                                                                 | 10.x       | Gestionnaire de paquets                                   |
+| [Vite](https://vite.dev/)                                                                                                     | 8.x        | Serveur de développement et build                         |
+| [React](https://react.dev/)                                                                                                   | 19.x       | Bibliothèque d'interface                                  |
+| [TypeScript](https://www.typescriptlang.org/)                                                                                 | 5.x        | Typage statique                                           |
+| [Tailwind CSS](https://tailwindcss.com/)                                                                                      | 4.x        | Framework CSS utilitaire                                  |
+| [Prettier](https://prettier.io/) + [prettier-plugin-tailwindcss](https://github.com/tailwindlabs/prettier-plugin-tailwindcss) | 3.x / 0.x  | Formatage du code et tri automatique des classes Tailwind |
+| [ESLint](https://eslint.org/)                                                                                                 | 9.x        | Analyse statique du code                                  |
 
 ## Installation et lancement
 
@@ -56,10 +56,10 @@ Ouvrir ensuite [http://localhost:5173](http://localhost:5173) dans le navigateur
 
 ### Scripts disponibles
 
-| Commande | Description |
-|---|---|
-| `npm run dev` | Lance le serveur de développement avec rechargement automatique |
-| `npm run format` | Formate tout le code avec Prettier |
+| Commande         | Description                                                     |
+| ---------------- | --------------------------------------------------------------- |
+| `npm run dev`    | Lance le serveur de développement avec rechargement automatique |
+| `npm run format` | Formate tout le code avec Prettier                              |
 
 ## Structure du projet
 
@@ -85,8 +85,8 @@ Ouvrir ensuite [http://localhost:5173](http://localhost:5173) dans le navigateur
 
 ## Répartition des tâches
 
-| Membre | Tâches |
-|---|---|
-| **Aurore** | Pages de connexion et d'inscription |
-| **Corentin** | Page d'accueil, navbar, footer |
-| **Babylone** | Page de détails |
+| Membre       | Tâches                              |
+| ------------ | ----------------------------------- |
+| **Aurore**   | Pages de connexion et d'inscription |
+| **Corentin** | Page d'accueil, navbar, footer      |
+| **Babylone** | Page de détails                     |

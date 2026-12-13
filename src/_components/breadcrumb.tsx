@@ -11,12 +11,17 @@ export default function Breadcrumb({ items }: { items: string[] }) {
         {items.map((label, index) => (
           <li key={label} className="flex items-center gap-2">
             {index === items.length - 1 ? (
-              <span aria-current="page" className="font-medium text-stone-900 dark:text-stone-100">
+              <span
+                aria-current="page"
+                className="font-medium text-stone-900 dark:text-stone-100"
+              >
                 {label}
               </span>
             ) : (
               <>
-                <a href="#" className={link}>{label}</a>
+                <a href="#" className={link}>
+                  {label}
+                </a>
                 {/* séparateur décoratif : l'icône est en aria-hidden */}
                 <span className="text-stone-600 dark:text-stone-400">
                   <ChevronRightIcon />

@@ -17,7 +17,9 @@ export default function ReviewCard({ review }: ReviewCardProps) {
       </div>
       <h3 className="text-lg font-medium">{review.commentTitle}</h3>
       <p className="text-stone-700 dark:text-stone-300">{review.comment}</p>
-      <p className="text-sm text-stone-600 dark:text-stone-400">{review.user}</p>
+      <p className="text-sm text-stone-600 dark:text-stone-400">
+        {review.user}
+      </p>
     </article>
   );
 }

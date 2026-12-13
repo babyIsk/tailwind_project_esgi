@@ -1,4 +1,9 @@
-import { useState, type ChangeEvent, type FocusEvent, type FormEvent } from "react";
+import {
+  useState,
+  type ChangeEvent,
+  type FocusEvent,
+  type FormEvent,
+} from "react";
 
 export type FormErrors<Values> = Partial<Record<keyof Values, string>>;
 
@@ -12,7 +17,10 @@ export function useForm<Values extends Record<string, string | boolean>>(
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
     const { name, type, checked, value } = event.target;
-    const next = { ...values, [name]: type === "checkbox" ? checked : value } as Values;
+    const next = {
+      ...values,
+      [name]: type === "checkbox" ? checked : value,
+    } as Values;
     setValues(next);
 
     const fresh = validate(next);
@@ -30,7 +38,10 @@ export function useForm<Values extends Record<string, string | boolean>>(
     setErrors((previous) => ({ ...previous, [name]: validate(values)[name] }));
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>, onValid: (values: Values) => void) {
+  function handleSubmit(
+    event: FormEvent<HTMLFormElement>,
+    onValid: (values: Values) => void,
+  ) {
     event.preventDefault();
     const found = validate(values);
     const firstInvalid = Object.keys(found)[0];
@@ -38,17 +49,35 @@ export function useForm<Values extends Record<string, string | boolean>>(
     setSubmitFailed(Boolean(firstInvalid));
 
     if (firstInvalid) {
-      event.currentTarget.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
+      event.currentTarget
+        .querySelector<HTMLElement>(`[name="${firstInvalid}"]`)
+        ?.focus();
     } else {
       onValid(values);
     }
   }
 
   function field(name: keyof Values & string) {
-    return { name, value: String(values[name]), onChange: handleChange, onBlur: handleBlur, error: errors[name] };
+    return {
+      name,
+      value: String(values[name]),
+      onChange: handleChange,
+      onBlur: handleBlur,
+      error: errors[name],
+    };
   }
 
-  const errorCount = submitFailed ? Object.values(errors).filter(Boolean).length : 0;
+  const errorCount = submitFailed
+    ? Object.values(errors).filter(Boolean).length
+    : 0;
 
-  return { values, setValues, errors, errorCount, field, handleChange, handleSubmit };
+  return {
+    values,
+    setValues,
+    errors,
+    errorCount,
+    field,
+    handleChange,
+    handleSubmit,
+  };
 }

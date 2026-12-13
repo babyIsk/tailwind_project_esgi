@@ -10,7 +10,13 @@ import ReviewCard from "../_components/reviewCard";
 import SectionTitle from "../_components/sectionTitle";
 import SizeSelector from "../_components/sizeSelector";
 import Stars from "../_components/stars";
-import { BagIcon, GiftIcon, HeartIcon, ReturnIcon, TruckIcon } from "../_components/icons";
+import {
+  BagIcon,
+  GiftIcon,
+  HeartIcon,
+  ReturnIcon,
+  TruckIcon,
+} from "../_components/icons";
 
 /* Conteneur commun (le même que sur la page d'accueil) */
 const container = "mx-auto max-w-7xl px-4 md:px-6 lg:px-8";
@@ -49,9 +55,15 @@ export default function ProductDetail() {
   // Id inconnu dans l'URL (ex. /produit/999)
   if (!product) {
     return (
-      <section className={`${container} flex flex-col items-start gap-4 py-16 md:py-24`}>
-        <h1 className="font-display text-4xl font-medium">Produit introuvable</h1>
-        <p className="text-stone-700 dark:text-stone-300">Ce parfum n’existe pas ou n’est plus disponible.</p>
+      <section
+        className={`${container} flex flex-col items-start gap-4 py-16 md:py-24`}
+      >
+        <h1 className="font-display text-4xl font-medium">
+          Produit introuvable
+        </h1>
+        <p className="text-stone-700 dark:text-stone-300">
+          Ce parfum n’existe pas ou n’est plus disponible.
+        </p>
         <Button to="/">Retour à l’accueil</Button>
       </section>
     );
@@ -99,15 +111,20 @@ export default function ProductDetail() {
               >
                 {product.brand}
               </a>
-              <h1 className="font-display text-4xl font-medium md:text-5xl">{product.name}</h1>
+              <h1 className="font-display text-4xl font-medium md:text-5xl">
+                {product.name}
+              </h1>
               {/* format = "Eau de parfum · 50 ml" : on ne garde que la partie avant le " · " */}
               <p className="text-stone-700 dark:text-stone-300">
-                {product.format.split(" · ")[0]} · Famille {product.family.toLowerCase()}
+                {product.format.split(" · ")[0]} · Famille{" "}
+                {product.family.toLowerCase()}
               </p>
               <div className="flex items-center gap-2 text-sm">
                 <Stars rating={5} />
                 <span className="sr-only">Note {product.rating} sur 5.</span>
-                <span aria-hidden="true" className="font-semibold">{product.rating}</span>
+                <span aria-hidden="true" className="font-semibold">
+                  {product.rating}
+                </span>
                 <a
                   href="#avis"
                   className="text-stone-700 underline underline-offset-4 hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 dark:text-stone-300 dark:hover:text-brand-300 dark:focus-visible:outline-brand-300"
@@ -119,20 +136,42 @@ export default function ProductDetail() {
 
             <p className="text-3xl font-semibold">{defaultSize.price} €</p>
 
-            <p className="text-lg text-stone-700 dark:text-stone-300">{product.description}</p>
+            <p className="text-lg text-stone-700 dark:text-stone-300">
+              {product.description}
+            </p>
 
             <SizeSelector sizes={product.bottleSizes} />
 
             {/* Quantité + Ajouter au panier + favori (factices) */}
             <div className="flex flex-wrap items-center gap-3">
-              <div role="group" aria-label="Quantité" className="flex items-center rounded-full border border-stone-500">
-                <button type="button" aria-label="Diminuer la quantité" className={roundBtn}>−</button>
+              <div
+                role="group"
+                aria-label="Quantité"
+                className="flex items-center rounded-full border border-stone-500"
+              >
+                <button
+                  type="button"
+                  aria-label="Diminuer la quantité"
+                  className={roundBtn}
+                >
+                  −
+                </button>
                 <span className="w-6 text-center font-medium">1</span>
-                <button type="button" aria-label="Augmenter la quantité" className={roundBtn}>+</button>
+                <button
+                  type="button"
+                  aria-label="Augmenter la quantité"
+                  className={roundBtn}
+                >
+                  +
+                </button>
               </div>
 
               {/* mobile : le bouton passe sur sa propre ligne (order-last + w-full), quantité et cœur restent ensemble au-dessus */}
-              <Button href="#" size="lg" className="order-last w-full sm:order-none sm:w-auto sm:flex-1">
+              <Button
+                href="#"
+                size="lg"
+                className="order-last w-full sm:order-none sm:w-auto sm:flex-1"
+              >
                 <BagIcon /> Ajouter au panier · {defaultSize.price} €
               </Button>
 
@@ -146,14 +185,19 @@ export default function ProductDetail() {
             </div>
 
             <p className="flex items-center gap-2 text-sm font-medium text-emerald-800 dark:text-emerald-400">
-              <span aria-hidden="true" className="size-2 rounded-full bg-emerald-800 dark:bg-emerald-400" />
+              <span
+                aria-hidden="true"
+                className="size-2 rounded-full bg-emerald-800 dark:bg-emerald-400"
+              />
               En stock — expédié sous 24 h
             </p>
 
             <ul className="flex flex-col gap-3 rounded-2xl border border-stone-200 bg-white p-5 text-sm dark:border-stone-700 dark:bg-stone-900">
               {perks.map(({ text, icon }) => (
                 <li key={text} className="flex items-center gap-3">
-                  <span className="text-brand-700 dark:text-brand-300">{icon}</span>
+                  <span className="text-brand-700 dark:text-brand-300">
+                    {icon}
+                  </span>
                   {text}
                 </li>
               ))}
@@ -163,14 +207,22 @@ export default function ProductDetail() {
             <div className="border-b border-stone-200 dark:border-stone-700">
               <Accordion title="Notes olfactives">
                 {notes.map(({ title, time, list }) => (
-                  <div key={title} className="grid grid-cols-[90px_1fr] gap-3 border-t border-stone-200 py-3 md:grid-cols-[110px_1fr] dark:border-stone-700">
+                  <div
+                    key={title}
+                    className="grid grid-cols-[90px_1fr] gap-3 border-t border-stone-200 py-3 md:grid-cols-[110px_1fr] dark:border-stone-700"
+                  >
                     <p className="flex flex-col">
                       <span className="font-medium">{title}</span>
-                      <span className="text-xs text-stone-600 dark:text-stone-400">{time}</span>
+                      <span className="text-xs text-stone-600 dark:text-stone-400">
+                        {time}
+                      </span>
                     </p>
                     <ul className="flex flex-wrap items-start gap-2">
                       {list.map((note) => (
-                        <li key={note} className="rounded-full border border-stone-300 bg-stone-100 px-3 py-1 text-sm dark:border-stone-600 dark:bg-stone-800">
+                        <li
+                          key={note}
+                          className="rounded-full border border-stone-300 bg-stone-100 px-3 py-1 text-sm dark:border-stone-600 dark:bg-stone-800"
+                        >
                           {note}
                         </li>
                       ))}
@@ -181,13 +233,15 @@ export default function ProductDetail() {
 
               <Accordion title="Composition">
                 <p className="text-stone-700 dark:text-stone-300">
-                  Alcohol, Parfum (Fragrance), Aqua (Water), Limonene, Linalool, Coumarin.
+                  Alcohol, Parfum (Fragrance), Aqua (Water), Limonene, Linalool,
+                  Coumarin.
                 </p>
               </Accordion>
 
               <Accordion title="Conseils d’utilisation">
                 <p className="text-stone-700 dark:text-stone-300">
-                  Vaporiser à 15 cm sur les zones de pulsation (poignets, cou). Ne pas frotter pour préserver les notes de tête.
+                  Vaporiser à 15 cm sur les zones de pulsation (poignets, cou).
+                  Ne pas frotter pour préserver les notes de tête.
                 </p>
               </Accordion>
             </div>
@@ -210,27 +264,46 @@ export default function ProductDetail() {
             {/* Résumé : note moyenne + répartition */}
             <div className="flex flex-col gap-5 rounded-2xl border border-stone-200 bg-stone-50 p-6 md:p-7 dark:border-stone-700 dark:bg-stone-950">
               <div className="flex items-center gap-4">
-                <p className="font-display text-6xl font-medium">{product.rating}</p>
+                <p className="font-display text-6xl font-medium">
+                  {product.rating}
+                </p>
                 <div className="flex flex-col gap-1">
                   <Stars rating={5} />
-                  <p className="text-sm text-stone-700 dark:text-stone-300">Basé sur {product.reviews} avis vérifiés</p>
+                  <p className="text-sm text-stone-700 dark:text-stone-300">
+                    Basé sur {product.reviews} avis vérifiés
+                  </p>
                 </div>
               </div>
 
-              <ul aria-label="Répartition des notes" className="flex flex-col gap-2 text-sm">
+              <ul
+                aria-label="Répartition des notes"
+                className="flex flex-col gap-2 text-sm"
+              >
                 {ratingBars.map(({ stars, percent }) => (
                   <li key={stars} className="flex items-center gap-3">
-                    <span className="w-16 shrink-0">{stars} étoile{stars > 1 ? "s" : ""}</span>
-                    <span aria-hidden="true" className="h-2 flex-1 overflow-hidden rounded-full bg-stone-200 dark:bg-stone-700">
-                      {/* largeur en % : elle vient des données, donc en style et pas en classe */}
-                      <span className="block h-full rounded-full bg-gold-600 dark:bg-gold-400" style={{ width: `${percent}%` }} />
+                    <span className="w-16 shrink-0">
+                      {stars} étoile{stars > 1 ? "s" : ""}
                     </span>
-                    <span className="w-10 shrink-0 text-right text-stone-700 dark:text-stone-300">{percent} %</span>
+                    <span
+                      aria-hidden="true"
+                      className="h-2 flex-1 overflow-hidden rounded-full bg-stone-200 dark:bg-stone-700"
+                    >
+                      {/* largeur en % : elle vient des données, donc en style et pas en classe */}
+                      <span
+                        className="block h-full rounded-full bg-gold-600 dark:bg-gold-400"
+                        style={{ width: `${percent}%` }}
+                      />
+                    </span>
+                    <span className="w-10 shrink-0 text-right text-stone-700 dark:text-stone-300">
+                      {percent} %
+                    </span>
                   </li>
                 ))}
               </ul>
 
-              <Button href="#" variant="secondary">Rédiger un avis</Button>
+              <Button href="#" variant="secondary">
+                Rédiger un avis
+              </Button>
             </div>
 
             {/* Liste des avis */}
@@ -248,9 +321,15 @@ export default function ProductDetail() {
       </section>
 
       {/* Vous aimerez aussi (même structure que la section Nouveautés de l'accueil) */}
-      <section aria-labelledby="titre-aussi" className="py-12 md:py-16 lg:py-20">
+      <section
+        aria-labelledby="titre-aussi"
+        className="py-12 md:py-16 lg:py-20"
+      >
         <div className={container}>
-          <h2 id="titre-aussi" className="mb-8 font-display text-3xl font-medium lg:text-4xl">
+          <h2
+            id="titre-aussi"
+            className="mb-8 font-display text-3xl font-medium lg:text-4xl"
+          >
             Vous aimerez aussi
           </h2>
 

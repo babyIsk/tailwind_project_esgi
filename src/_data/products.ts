@@ -7,24 +7,29 @@ import patchouliArdent from "../_assets/products/patchouli-ardent.png";
 import type { BadgeVariant } from "../_components/badge";
 
 export type Product = {
-    id: number;
-    brand: string;
-    name: string;
-    format: string;
-    rating: string;
-    reviews: number;
-    price: number;
-    badge: { label: string; variant: BadgeVariant };
-    image: string;
+  id: number;
+  brand: string;
+  name: string;
+  format: string;
+  rating: string;
+  reviews: number;
+  price: number;
+  badge: { label: string; variant: BadgeVariant };
+  image: string;
 
-    description: string;
-    family: string;
-    topNotes: string[];
-    heartNotes: string[];
-    baseNotes: string[];
-    galery: string[];
-    bottleSizes: { size: string; price: number }[];
-    feedback: { user: string; rating: number; commentTitle: string; comment: string }[];
+  description: string;
+  family: string;
+  topNotes: string[];
+  heartNotes: string[];
+  baseNotes: string[];
+  galery: string[];
+  bottleSizes: { size: string; price: number }[];
+  feedback: {
+    user: string;
+    rating: number;
+    commentTitle: string;
+    comment: string;
+  }[];
 };
 
 // les .png sont des flacons détourés (fond transparent) : on les affiche en entier
@@ -62,13 +67,15 @@ export const products: Product[] = [
         user: "Camille L.",
         rating: 5,
         commentTitle: "Mon parfum de l’hiver",
-        comment: "Tenue impressionnante, on me le complimente à chaque soirée. Le fond vanillé est sublime sans être sucré.",
+        comment:
+          "Tenue impressionnante, on me le complimente à chaque soirée. Le fond vanillé est sublime sans être sucré.",
       },
       {
         user: "Thomas R.",
         rating: 4,
         commentTitle: "Chaud et élégant",
-        comment: "Très beau sillage, un peu discret les premières minutes puis il s’installe. Je l’aurais aimé un poil plus boisé.",
+        comment:
+          "Très beau sillage, un peu discret les premières minutes puis il s’installe. Je l’aurais aimé un poil plus boisé.",
       },
     ],
   },
@@ -99,7 +106,8 @@ export const products: Product[] = [
         user: "Inès M.",
         rating: 5,
         commentTitle: "Délicat et addictif",
-        comment: "Exactement la rose que je cherchais : pas vieillotte du tout, très douce sur la peau.",
+        comment:
+          "Exactement la rose que je cherchais : pas vieillotte du tout, très douce sur la peau.",
       },
       {
         user: "Léa D.",
@@ -143,7 +151,8 @@ export const products: Product[] = [
         user: "Nadia K.",
         rating: 4,
         commentTitle: "Très nature",
-        comment: "On sent vraiment la terre et les herbes. Un peu fort au départ, parfait ensuite.",
+        comment:
+          "On sent vraiment la terre et les herbes. Un peu fort au départ, parfait ensuite.",
       },
     ],
   },
@@ -213,13 +222,15 @@ export const products: Product[] = [
         user: "Karim A.",
         rating: 5,
         commentTitle: "Puissant et raffiné",
-        comment: "Deux pulvérisations suffisent pour toute la soirée. Superbe flacon.",
+        comment:
+          "Deux pulvérisations suffisent pour toute la soirée. Superbe flacon.",
       },
       {
         user: "Élodie V.",
         rating: 5,
         commentTitle: "Coup de cœur",
-        comment: "Je pensais que l’oud n’était pas pour moi, celui-ci m’a fait changer d’avis.",
+        comment:
+          "Je pensais que l’oud n’était pas pour moi, celui-ci m’a fait changer d’avis.",
       },
     ],
   },
@@ -289,7 +300,8 @@ export const products: Product[] = [
         user: "Antoine S.",
         rating: 5,
         commentTitle: "Magnétique",
-        comment: "Chaud, épicé, gourmand sans excès. On me demande toujours ce que je porte.",
+        comment:
+          "Chaud, épicé, gourmand sans excès. On me demande toujours ce que je porte.",
       },
       {
         user: "Lucie R.",

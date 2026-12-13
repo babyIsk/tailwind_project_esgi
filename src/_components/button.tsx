@@ -45,7 +45,21 @@ export default function Button({
 }: ButtonProps) {
   const classes = `${base} ${variants[variant]} ${sizes[size]} ${className}`;
 
-  if (to) return <Link to={to} className={classes}>{children}</Link>;
-  if (href) return <a href={href} className={classes}>{children}</a>;
-  return <button type={type} className={classes}>{children}</button>;
+  if (to)
+    return (
+      <Link to={to} className={classes}>
+        {children}
+      </Link>
+    );
+  if (href)
+    return (
+      <a href={href} className={classes}>
+        {children}
+      </a>
+    );
+  return (
+    <button type={type} className={classes}>
+      {children}
+    </button>
+  );
 }

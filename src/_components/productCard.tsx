@@ -16,10 +16,10 @@ export default function ProductCard({ product }: { product: Product }) {
           <Badge text={product.badge.label} variant={product.badge.variant} />
         </div>
 
-        <span className="absolute top-3 right-3 z-20 inline-flex size-7 md:size-10 cursor-pointer items-center justify-center rounded-full bg-white text-stone-900 dark:bg-stone-900 dark:text-stone-100">
+        <span className="absolute top-3 right-3 z-20 inline-flex size-7 cursor-pointer items-center justify-center rounded-full bg-white text-stone-900 md:size-10 dark:bg-stone-900 dark:text-stone-100">
           <HeartIcon />
         </span>
-        
+
         <img
           src={product.image}
           alt={`Flacon ${product.name}, ${product.brand}`}
@@ -39,16 +39,19 @@ export default function ProductCard({ product }: { product: Product }) {
             {product.name}
           </Link>
         </h3>
-        <p className="text-sm text-stone-700 dark:text-stone-300">{product.format}</p>
+        <p className="text-sm text-stone-700 dark:text-stone-300">
+          {product.format}
+        </p>
         <Rating value={product.rating} reviews={product.reviews} />
 
         <div className="relative z-20 mt-auto flex flex-wrap items-center justify-between gap-2 pt-2.5">
-          <p className="text-lg font-semibold md:text-xl">{euro(product.price)}</p>
+          <p className="text-lg font-semibold md:text-xl">
+            {euro(product.price)}
+          </p>
           <Button href="#" variant="secondary" size="sm">
             Ajouter
           </Button>
         </div>
-        
       </div>
     </article>
   );

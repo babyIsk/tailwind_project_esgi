@@ -12,7 +12,9 @@ export default function Rating({ value, reviews }: RatingProps) {
       <Stars rating={5} />
       <span className="sr-only">Note {value} sur 5.</span>
       <span aria-hidden="true">{value}</span>
-      <span className="text-stone-600 dark:text-stone-400">({reviews} avis)</span>
+      <span className="text-stone-600 dark:text-stone-400">
+        ({reviews} avis)
+      </span>
     </div>
   );
 }
